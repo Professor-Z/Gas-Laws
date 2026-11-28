@@ -422,7 +422,7 @@
     table.ref-t.mm td:nth-child(even) { font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
     .modal-body.ref .note { font-size: 0.76rem; color: #cbd5e1; margin: 0.3rem 0 0; }
     .modal-body.ref .eqline { font-weight: 700; color: #fff; font-size: 0.84rem; text-align: center; margin-bottom: 0.5rem; }
-    @media (max-width: 920px) { #rxn-panel { height: 700px; } #app.exploring #rxn-panel { height: 600px; } #graph-panel { height: 400px; } #title-row { flex-wrap: wrap; } }
+    @media (max-width: 920px) { #rxn-panel { height: var(--rxh, 700px); } #app.exploring #rxn-panel { height: var(--rxh, 600px); } #graph-panel { height: 400px; } #title-row { flex-wrap: wrap; } }
     @media (max-width: 560px) { table.ref-t { font-size: 0.72rem; } table.ref-t td, table.ref-t th { padding: 0.3rem 0.3rem; } .modal-body { padding: 1rem 0.9rem; } }
     .hints { display: flex; flex-direction: column; gap: 0.35rem; }
     .law-card.myst { border-style: dashed; border-color: #a855f7; }
@@ -450,7 +450,7 @@
     #app.exploring #g-view { display: inline-flex; }
     #g-view button { font-size: 0.66rem; padding: 0.3rem 0.55rem; }
     #app.exploring.dist #dist-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 0.4rem; font-size: 0.72rem; color: #cbd5e1; }
-    #dist-tools label { white-space: nowrap; } #dist-tools select + label { margin-left: 0.45rem; }
+    #dist-tools label { white-space: nowrap; } .dt-pair { display: inline-flex; align-items: center; gap: 0.4rem; margin-right: 0.45rem; }
     #dist-tools select { width: auto; font-size: 0.74rem; padding: 0.2rem 0.4rem; }
     #dist-tools .cp-btn { font-size: 0.66rem; padding: 0.3rem 0.55rem; }
 
@@ -458,13 +458,13 @@
     .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
     .sw.a { background: #2dd4bf; } .sw.b { background: #fb923c; } .sw.pin { height: 3px; vertical-align: 3px; background: repeating-linear-gradient(90deg, #94a3b8 0 4px, transparent 4px 6px); }
     #dist-side { display: none; }
-    #app.exploring.dist #dist-side { display: block; position: absolute; top: 0; right: 0; width: 262px; max-height: 100%; overflow: auto; font-size: 0.72rem; color: #e2e8f0; }
+    #app.exploring.dist #dist-side { display: block; position: absolute; top: 0; right: 0; width: 282px; max-height: 100%; overflow: auto; font-size: 0.72rem; color: #e2e8f0; }
     #dist-side .cp-btn { font-size: 0.66rem; padding: 0.3rem 0.55rem; margin-top: 0.5rem; }
     #dist-side .mode-note { margin-top: 0.4rem; text-align: left; }
-    #app.exploring.dist #gc { width: calc(100% - 270px); }
+    #app.exploring.dist #gc { width: calc(100% - 290px); }
     #app.exploring.dist #g-wrap.three #dist-side { width: 334px; } #app.exploring.dist #g-wrap.three #gc { width: calc(100% - 342px); }
     #dist-table tbody th { white-space: nowrap; }
-    #app.exploring.dist #g-wrap.stack #dist-side { left: 0; width: auto; }
+    #app.exploring.dist #g-wrap.stack #dist-side { left: 0; width: auto; max-height: calc(var(--dt, 150px) - 8px); }
     #app.exploring.dist #g-wrap.stack #gc { width: 100%; top: var(--dt, 150px); height: calc(100% - var(--dt, 150px)); }
     #dist-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     #dist-table caption { text-align: left; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #94a3b8; padding-bottom: 0.2rem; }
@@ -476,6 +476,31 @@
     #dist-table tbody small { color: #94a3b8; font-weight: 600; }
     #dist-table svg { vertical-align: middle; margin-right: 5px; }
     @media (max-width: 920px) { #app.exploring.dist #graph-panel { height: 620px; } }
+
+    #dist-btns { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; } #dist-btns .cp-btn { margin-top: 0; }
+    #dist-mix:disabled { opacity: 0.45; cursor: not-allowed; }
+    .mixdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 4px 0 2px; } .mixdot.a { background: #19b0a6; } .mixdot.b { background: #f08a33; }
+    #dist-note b { color: #e2e8f0; }
+
+    /* the border between the simulation and the graph: drag it to resize, or hide either region */
+    #right { grid-template-rows: minmax(0, var(--rt, 1.35fr)) 22px minmax(0, var(--rb, 1fr)); gap: 0; }
+    #right.col-top { grid-template-rows: auto 22px minmax(0, 1fr); } #right.col-bot { grid-template-rows: minmax(0, 1fr) 22px auto; }
+    #vgutter { display: flex; align-items: center; gap: 10px; min-height: 22px; padding: 0 2px; cursor: row-resize; touch-action: none; outline: none; user-select: none; }
+    #vgutter .vg-grip { flex: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, transparent, #475569 42%, #475569 58%, transparent); transition: background-color .15s; }
+    #vgutter:hover .vg-grip, #vgutter.drag .vg-grip, #vgutter:focus-visible .vg-grip { background: linear-gradient(90deg, transparent, #facc15 38%, #facc15 62%, transparent); }
+    .vg-btn { flex: none; font-family: inherit; font-size: 0.6rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.07em; color: #cbd5e1; background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; padding: 2px 9px; cursor: pointer; white-space: nowrap; }
+    .vg-btn:hover, .vg-btn:focus-visible { color: #0f172a; background: #facc15; border-color: #facc15; outline: none; }
+    #right.col-top #rxn-panel > :not(#eq-row) { display: none; } #right.col-bot #graph-panel > :not(#g-head) { display: none; } #right.col-bot #g-head > :not(#g-title) { display: none; }
+    #app #right.col-top #rxn-panel, #app #right.col-bot #graph-panel { height: auto; }
+
+    /* the left panel can be folded away too */
+    #gutter { position: relative; flex-basis: 22px; }
+    #col-left { position: absolute; top: 10px; left: 50%; writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg); padding: 9px 2px; z-index: 2; }
+    #main.col-left #left { display: none; } #main.col-left #gutter { cursor: default; } #main.col-left #gutter::before { display: none; }
+    @media (max-width: 920px) {
+        #main { gap: 0; } #gutter { display: flex; flex: none; height: 26px; cursor: default; justify-content: flex-start; padding: 0 2px; } #gutter::before { display: none; }
+        #col-left { position: static; writing-mode: horizontal-tb; transform: none; padding: 2px 9px; }
+    }
 </style>
 </head>
 <body>
@@ -536,7 +561,7 @@
         </div>
     </aside>
 
-    <div id="gutter" role="separator" aria-orientation="vertical" aria-label="Drag to resize the two halves" tabindex="0" title="Drag to resize (double-click to reset)"></div>
+    <div id="gutter" role="separator" aria-orientation="vertical" aria-label="Drag to resize the two halves" tabindex="0" title="Drag to resize (double-click to reset)"><button type="button" id="col-left" class="vg-btn"></button></div>
 
     <!-- ═════════ RIGHT: the gas sample + graph ═════════ -->
     <main id="right">
@@ -565,14 +590,16 @@
             </div>
         </section>
 
+        <div id="vgutter" role="separator" aria-orientation="horizontal" aria-label="Drag to resize the simulation and the graph" tabindex="0" title="Drag to resize (double-click to reset)"><button type="button" id="col-top" class="vg-btn"></button><span class="vg-grip" aria-hidden="true"></span><button type="button" id="col-bot" class="vg-btn"></button></div>
+
         <section id="graph-panel" class="glass-panel">
             <div id="g-head">
                 <div class="g-title" id="g-title">GRAPH</div>
                 <div class="seg" id="g-view" role="group" aria-label="Which graph to show"><button type="button" data-v="law">GAS LAW GRAPH</button><button type="button" data-v="dist">SPEED DISTRIBUTION</button></div>
-                <div id="dist-tools"><label for="dist-gas"><i class="sw a"></i>gas in the container</label><select id="dist-gas"></select><label for="dist-cmp"><i class="sw b"></i>compare with</label><select id="dist-cmp"></select></div>
+                <div id="dist-tools"><span class="dt-pair"><label for="dist-gas"><i class="sw a"></i>gas in the container</label><select id="dist-gas"></select></span><span class="dt-pair"><label for="dist-cmp"><i class="sw b"></i>compare with</label><select id="dist-cmp"></select></span></div>
                 <div class="mode-note" id="g-note" style="margin-left:auto;text-align:right"></div>
             </div>
-            <div id="g-wrap"><canvas id="gc"></canvas><div id="dist-side"><div id="dist-table"></div><button type="button" id="dist-pin" class="cp-btn o-purple" title="Keep a dashed copy of the container gas curve at its present temperature, to compare against as you change the temperature or the gas"></button><div class="mode-note">The spheres are colored by speed: see the strip under the speed axis.</div></div><div id="g-tip"></div></div>
+            <div id="g-wrap"><canvas id="gc"></canvas><div id="dist-side"><div id="dist-table"></div><div id="dist-btns"><button type="button" id="dist-mix" class="cp-btn o-orange"></button><button type="button" id="dist-pin" class="cp-btn o-purple" title="Keep a dashed copy of the container gas curve at its present temperature, to compare against as you change the temperature or the gas"></button></div><div class="mode-note" id="dist-note"></div></div><div id="g-tip"></div></div>
         </section>
     </main>
 </div>
@@ -590,14 +617,14 @@
         <div class="modal-body">
             <p>This simulator lets you <b>see</b> what a gas does when its pressure, volume, temperature or amount changes, and guides you through the <b>calculation</b> that predicts it. The yellow <b>NEXT STEP</b> bar and the glowing yellow outline always show what to do next.</p>
             <ol>
-                <li><b>Choose a problem.</b> Pick a gas law, then a scenario (or <b>🔬 Explore this law freely</b> to change the pressure, volume, temperature, amount and identity of the gas yourself, with no questions. In that mode you can also drag the piston, the gauge needle and the thermometer in the picture, and add or remove gas with the + and − buttons. The <b>SPEED DISTRIBUTION</b> toggle above the graph shows how fast the particles of the chosen gas move at the current temperature) (or press <b>SELECT A RANDOM SCENARIO</b>). Or pick <b>❓ Mystery problem</b>: you get a random scenario from any of the six laws, and your first step is to decide which gas law applies.</li>
+                <li><b>Choose a problem.</b> Pick a gas law, then a scenario (or <b>🔬 Explore this law freely</b> to change the pressure, volume, temperature, amount and identity of the gas yourself, with no questions. In that mode you can also drag the piston, the gauge needle and the thermometer in the picture, and add or remove gas with the + and − buttons. The <b>SPEED DISTRIBUTION</b> toggle above the graph shows how fast the particles of the chosen gas move at the current temperature; pick a second gas there to compare the two curves, and press <b>ADD TO CONTAINER</b> to swap half of the spheres for the second gas so you can watch a light and a heavy gas side by side) (or press <b>SELECT A RANDOM SCENARIO</b>). Or pick <b>❓ Mystery problem</b>: you get a random scenario from any of the six laws, and your first step is to decide which gas law applies.</li>
                 <li><b>Read the problem.</b> Use the sliders to change the numbers, or press <b>GENERATE RANDOM NUMBERS</b>. The gas sample on the right changes as you do.</li>
                 <li><b>Solve the problem</b> one step at a time: identify the variables, predict the change, convert units, rearrange the equation, and perform the calculation (3 significant figures). After each step, press the glowing <b>CONTINUE</b> button.</li>
                 <li><b>Run the simulation</b> with ▶ to watch the gas go from the initial state to the final state and check your answer on the gauges and the graph.</li>
             </ol>
             <p><b>Stuck?</b> Every step has a <b>HINT</b> button (several hints, one at a time) and <b>SHOW ME THE STEPS</b> for a worked solution. The <b>📘 REFERENCE</b> button opens a sheet with every equation, unit conversion and value of the gas constant.</p>
             <p><b>Reading the gas sample.</b> Each sphere stands for a fixed number of moles of gas. Faster spheres mean a higher temperature. The spheres bounce off one another and off the walls. A flash on a wall is a collision with the wall: gas pressure comes from these collisions, so more frequent or harder collisions mean a higher pressure. The piston height shows the volume. When gas is added or removed, it flows through the gas line under the container.</p>
-            <p><b>Controls.</b> <span class="keycap">Space</span> starts or pauses a run. <b>Speed</b> changes how fast it plays. After a run, use <b>INITIAL STATE</b> and <b>FINAL STATE</b>, or drag the slider, to compare. Turn <b>LOCK ▶</b> off to run the simulation before finishing the steps. Drag the bar between the two halves of the window to resize them.</p>
+            <p><b>Controls.</b> <span class="keycap">Space</span> starts or pauses a run. <b>Speed</b> changes how fast it plays. After a run, use <b>INITIAL STATE</b> and <b>FINAL STATE</b>, or drag the slider, to compare. Turn <b>LOCK ▶</b> off to run the simulation before finishing the steps. Drag the bar between the two halves of the window to resize them. <b>HIDE LEFT PANEL</b> on that bar folds this panel away so the simulation and graph fill the window. Drag the bar between the simulation and the graph to give either one more room, or use <b>HIDE SIMULATION</b> and <b>HIDE GRAPH</b> on that bar to fold one away for a while.</p>
         </div>
         <div class="modal-foot"><button data-close>Close</button></div>
     </div>
@@ -1374,7 +1401,7 @@ function renderHead() {
     if (dist) $('g-title').textContent = 'DISTRIBUTION OF PARTICLE SPEEDS'; else if (p && known) { const [xt, yt] = gspec(p); $('g-title').textContent = `${NAME[yt]} vs. ${NAME[xt]}`.toUpperCase(); } else $('g-title').textContent = 'GRAPH';
     $('app').classList.toggle('dist', dist); if (S.explore) distSync();
 }
-function renderAll() { renderChoose(); renderProblem(); if (S.explore) renderExplore(); renderHead(); renderQA(); if (!S.pb) { updateUI(); applyGuide(); } renderScore(); }
+function renderAll() { gDirty = true; renderChoose(); renderProblem(); if (S.explore) renderExplore(); renderHead(); renderQA(); if (!S.pb) { updateUI(); applyGuide(); } renderScore(); }
 function canPlay() { return !!S.pb && !S.explore && (!S.lock || (S.stage === 3 && (curKey() === 'run' || S.ran))); }
 function updateUI() {
     for (const n of [1, 2, 3]) { const s = $('sec' + n); s.classList.toggle('open', S.stage === n); s.classList.toggle('lockd', n > S.reached || (n > 1 && !S.pb)); if (n === 3) s.style.display = S.explore ? 'none' : ''; s.querySelector('.chev').textContent = S.stage === n ? '' : n > S.reached || (n > 1 && !S.pb) ? '🔒' : n < S.stage ? 'change' : 'open'; }
@@ -1419,7 +1446,7 @@ function startExplore(law) {
     S.explore = true; S.mystery = false; S.law = law; S.sci = null; S.raw = null;
     const V0 = law === 'gay' ? 30 : 0.5 * R * 300;             // a rigid container is easier to see when it starts out large
     const keep = S.ex || {};
-    S.ex = { view: keep.view || 'law', cmp: keep.cmp || '', pin: null, law, P: 1, T: 300, n: V0 / (R * 300), V: V0, dep: { comb: 'V', ideal: 'P' }[law] || null, last: null, gas: 'N2', heatAt: -1e9, heatDir: 0 };
+    S.ex = { view: keep.view || 'law', cmp: keep.cmp || '', pin: null, law, P: 1, T: 300, n: V0 / (R * 300), V: V0, dep: { comb: 'V', ideal: 'P' }[law] || null, last: null, gas: 'N2', mix: false, heatAt: -1e9, heatDir: 0 };
     resetQ(); S.pb = exPb(); S.t = 1; S.phase = 'idle'; S.ran = false; seedParts();
     S.stage = 2; S.reached = 2; $('questions').innerHTML = ''; $('amounts').innerHTML = ''; renderAll(); exCommit(); $('lscroll').scrollTop = 0;
 }
@@ -1459,15 +1486,17 @@ function renderExplore() {
 function exSync() {            // push the current values into the sliders, boxes and the summary, without rebuilding them (so dragging is not interrupted)
     const e = S.ex; if (!e || !$('ex-info')) return;
     for (const el of document.querySelectorAll('#explore [data-ex]')) { const t = el.dataset.ex; if (el.type === 'range') el.value = e[t]; else if (el !== document.activeElement) el.value = plain(f3(e[t])); }
-    const g = GAS[e.gas], M = e.n * g.M, v = Math.sqrt(3 * 8.314 * e.T / (g.M / 1000));
+    const g = GAS[e.gas], mk = exMix(), g2 = mk ? GAS[mk] : null, MM = g2 ? (g.M + g2.M) / 2 : g.M, M = e.n * MM, rms = gg => Math.sqrt(3 * 8.314 * e.T / (gg.M / 1000));
     $('ex-c').textContent = `= ${plain(f3(e.T - 273.15))} °C`;
-    $('ex-info').innerHTML = `<span class="lbl">THIS SAMPLE OF ${g.name.toUpperCase()}</span><div class="vars"><span class="k">${EX_CONST[e.law](e)}${e.law === 'ideal' ? '' : ', and it stays the same as you move the sliders'}</span></div>
-        <div class="vars"><span>MM (molar mass) = <b>${mmStr(g)} g/mol</b></span><span>M (mass) = n × MM = <b>${f3(M)} g</b></span><span>D (density) = M ÷ V = <b>${f3(M / e.V)} g/L</b></span><span>average (root-mean-square) particle speed ≈ <b>${f3(v)} m/s</b></span></div>${e.T < BP[e.gas] ? `<div class="vars"><span class="k">⚠ Real ${g.name} is not a gas this cold: at 1 atm it condenses at ${f3(BP[e.gas])} K (${f3(BP[e.gas] - 273.15)} °C). The simulation keeps treating it as an ideal gas.</span></div>` : ''}`;
+    $('ex-info').innerHTML = `<span class="lbl">${g2 ? `THIS SAMPLE: EQUAL MOLES OF ${g.name.toUpperCase()} AND ${g2.name.toUpperCase()}` : `THIS SAMPLE OF ${g.name.toUpperCase()}`}</span><div class="vars"><span class="k">${EX_CONST[e.law](e)}${e.law === 'ideal' ? '' : ', and it stays the same as you move the sliders'}</span></div>
+        ${g2 ? `<div class="vars"><span class="k">Half of the ${g.name} was swapped for ${g2.name}. The total number of moles is the same, so P, V and T have not changed: an ideal gas does not care which gas the particles are.</span></div>` : ''}
+        <div class="vars"><span>${g2 ? 'average MM (molar mass)' : 'MM (molar mass)'} = <b>${g2 ? f4(MM) : mmStr(g)} g/mol</b></span><span>M (mass) = n × MM = <b>${f3(M)} g</b></span><span>D (density) = M ÷ V = <b>${f3(M / e.V)} g/L</b></span>${g2 ? `<span>root-mean-square speed ≈ <b>${f3(rms(g))} m/s</b> for ${fH(g.f)} and <b>${f3(rms(g2))} m/s</b> for ${fH(g2.f)}</span>` : `<span>average (root-mean-square) particle speed ≈ <b>${f3(rms(g))} m/s</b></span>`}</div>${e.T < BP[e.gas] ? `<div class="vars"><span class="k">⚠ Real ${g.name} is not a gas this cold: at 1 atm it condenses at ${f3(BP[e.gas])} K (${f3(BP[e.gas] - 273.15)} °C). The simulation keeps treating it as an ideal gas.</span></div>` : ''}`;
 }
 // Maxwell–Boltzmann speeds for molar mass M (g/mol) at temperature T (K), in m/s
 function mbSpeeds(T, M) { const k = 8.314 * T / (M / 1000); return { p: Math.sqrt(2 * k), avg: Math.sqrt(8 * k / Math.PI), rms: Math.sqrt(3 * k) }; }
 function mbPdf(v, T, M) { const a = (M / 1000) / (2 * 8.314 * T); return 4 * Math.PI * Math.pow(a / Math.PI, 1.5) * v * v * Math.exp(-a * v * v); }
-const DIST_COL = { a: '#2dd4bf', b: '#fb923c', pin: '#94a3b8' }, DIST_DASH = { p: [2, 3], avg: [7, 4], rms: [] };
+const DIST_COL = { a: '#2dd4bf', b: '#fb923c', pin: '#94a3b8' }, DIST_DASH = { avg: [7, 4], rms: [] };
+function exMix() { const e = S.ex; return S.explore && e && e.view === 'dist' && e.mix && e.cmp && e.cmp !== e.gas ? e.cmp : null; }       // the second gas, while it is in the container
 function distSeries(e) {            // the curves on the graph: the gas in the container, the gas it is compared with, and a pinned curve
     const out = [{ id: 'a', gas: e.gas, T: e.T }];
     if (e.cmp && e.cmp !== e.gas) out.push({ id: 'b', gas: e.cmp, T: e.T });
@@ -1484,25 +1513,28 @@ const RAMP = [[59, 130, 246], [45, 212, 191], [253, 224, 71], [251, 146, 60], [2
 function speedColor(fr, alpha) { fr = clamp(fr, 0, 1) * (RAMP.length - 1); const i = Math.min(RAMP.length - 2, Math.floor(fr)), t = fr - i, c = RAMP[i].map((v, j) => Math.round(v + (RAMP[i + 1][j] - v) * t)); return alpha === undefined ? `rgb(${c})` : `rgba(${c},${alpha})`; }
 let distKey = '';
 function distTable(ser) {           // the three characteristic speeds of each curve, side by side
-    const key = ser.map(s => s.id + s.gas + s.T.toPrecision(5)).join('|'); if (key === distKey) return; distKey = key;
+    const mk = exMix(), key = ser.map(s => s.id + s.gas + s.T.toPrecision(5)).join('|') + '|' + (mk || ''); if (key === distKey) return; distKey = key;
     const glyph = d => `<svg width="22" height="8" aria-hidden="true"><line x1="1" y1="4" x2="21" y2="4" stroke="#e2e8f0" stroke-width="2"${d.length ? ` stroke-dasharray="${d.join(' ')}"` : ''}/></svg>`;
     const sp = ser.map(s => mbSpeeds(s.T, GAS[s.gas].M)), row = (lab, f) => `<tr><th scope="row">${lab}</th>${ser.map((s, i) => `<td>${f(s, i)}</td>`).join('')}</tr>`;
     $('dist-table').innerHTML = `<table><caption>Speeds in m/s</caption><thead><tr><td></td>${ser.map(s => `<th scope="col"><i class="sw ${s.id}"></i>${fH(GAS[s.gas].f)}<small>${s.id === 'pin' ? 'pinned · ' : ''}${plain(f3(s.T))} K</small></th>`).join('')}</tr></thead><tbody>`
-        + row(glyph(DIST_DASH.p) + 'most probable', (s, i) => plain(f3(sp[i].p))) + row(glyph(DIST_DASH.avg) + 'average', (s, i) => plain(f3(sp[i].avg))) + row(glyph(DIST_DASH.rms) + 'root-mean-square', (s, i) => plain(f3(sp[i].rms)))
+        + row('most probable', (s, i) => plain(f3(sp[i].p))) + row(glyph(DIST_DASH.avg) + 'average', (s, i) => plain(f3(sp[i].avg))) + row(glyph(DIST_DASH.rms) + 'root-mean-square', (s, i) => plain(f3(sp[i].rms)))
         + row('molar mass <small>(g/mol)</small>', s => mmStr(GAS[s.gas])) + '</tbody></table>';
+    const e = S.ex, ga = GAS[e.gas], gb = mk ? GAS[mk] : null, rf = mk && S.pb ? mixR(S.pb, mk) : [1, 1], dot = (id, r) => `<i class="mixdot ${id}" style="width:${Math.round(9 * r)}px;height:${Math.round(9 * r)}px;vertical-align:${-Math.round(Math.max(0, 9 * r - 9) / 2)}px"></i>`;
+    $('dist-note').innerHTML = gb ? `In the container: ${dot('a', rf[0])}<b>${fH(ga.f)}</b> ${ga.M > gb.M ? 'heavier, larger spheres' : 'lighter, smaller spheres'} · ${dot('b', rf[1])}<b>${fH(gb.f)}</b> ${gb.M > ga.M ? 'heavier, larger spheres' : 'lighter, smaller spheres'}. Equal numbers of each. The closer the two molar masses, the closer the sizes.` : 'The spheres are colored by speed: see the strip under the speed axis.';
 }
 function drawDist() {
     const cv = $('gc'), wrap = $('g-wrap'), e = S.ex, ser = distSeries(e);
-    wrap.classList.toggle('stack', wrap.clientWidth < 600); wrap.classList.toggle('three', ser.length > 2); distTable(ser); wrap.style.setProperty('--dt', ($('dist-side').offsetHeight + 8) + 'px');       // on a narrow graph the table sits above the plot, otherwise beside it
+    wrap.classList.toggle('stack', wrap.clientWidth < 480); wrap.classList.toggle('three', ser.length > 2); distTable(ser);
+    { const need = $('dist-side').scrollHeight + 8, fixedH = !window.matchMedia('(max-width: 920px)').matches; wrap.style.setProperty('--dt', (fixedH ? Math.min(need, Math.round(wrap.clientHeight * 0.5)) : need) + 'px'); }       // stacked inside a panel of fixed height, the table may take at most half of it (it scrolls)       // on a narrow graph the table sits above the plot, otherwise beside it
     if (!cv.clientWidth || !cv.clientHeight) return;
     const [ctx, W, H] = sizeCanvas(cv); G.geo = null;
     const { xmax, ymax } = distAxes(e), geo = gAxes(ctx, W, H, 'T', 'T', xmax, ymax, {}, { x: 'Particle speed (m/s)', y: H < 290 ? 'Fraction (per m/s)' : 'Fraction of particles (per m/s)' }), { X, Y, mL, mT, pw, ph } = geo;
-    const grad = ctx.createLinearGradient(mL, 0, mL + pw * TINT_SPAN, 0); RAMP.forEach((c, i) => grad.addColorStop(i / (RAMP.length - 1), `rgb(${c})`)); ctx.fillStyle = grad; ctx.fillRect(mL, mT + ph + 1, pw, 4);       // the color of a sphere moving at each speed
+    if (!exMix()) { const grad = ctx.createLinearGradient(mL, 0, mL + pw * TINT_SPAN, 0); RAMP.forEach((c, i) => grad.addColorStop(i / (RAMP.length - 1), `rgb(${c})`)); ctx.fillStyle = grad; ctx.fillRect(mL, mT + ph + 1, pw, 4); }       // the color of a sphere moving at each speed
     for (const s of [...ser].reverse()) plotCurve(ctx, geo, xmax, ymax, v => mbPdf(v, s.T, GAS[s.gas].M), { col: DIST_COL[s.id], w: s.id === 'a' ? 3 : s.id === 'b' ? 2.6 : 1.8, dash: s.id === 'pin' ? [6, 4] : null });
-    // most probable, average and root-mean-square speeds: the color says which gas, the line style says which speed
+    // average and root-mean-square speeds: the color says which gas, the line style says which speed
     ctx.lineCap = 'butt';
     for (const s of ser) { if (s.id === 'pin') continue; const M = GAS[s.gas].M, sp = mbSpeeds(s.T, M);
-        for (const k of ['p', 'avg', 'rms']) { ctx.setLineDash(DIST_DASH[k]); ctx.strokeStyle = DIST_COL[s.id]; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(X(sp[k]), Y(0)); ctx.lineTo(X(sp[k]), Math.max(mT, Y(mbPdf(sp[k], s.T, M)))); ctx.stroke(); } }
+        for (const k of ['avg', 'rms']) { ctx.setLineDash(DIST_DASH[k]); ctx.strokeStyle = DIST_COL[s.id]; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(X(sp[k]), Y(0)); ctx.lineTo(X(sp[k]), Math.max(mT, Y(mbPdf(sp[k], s.T, M)))); ctx.stroke(); } }
     ctx.setLineDash([]);
 }
 function drawExploreGraph() {
@@ -1531,13 +1563,17 @@ function distSync() {            // the tools beside the graph toggle
     for (const bt of document.querySelectorAll('#g-view button')) { bt.classList.toggle('on', bt.dataset.v === e.view); bt.setAttribute('aria-pressed', bt.dataset.v === e.view); }
     $('dist-gas').innerHTML = EX_GASES.map(k => `<option value="${k}" ${e.gas === k ? 'selected' : ''}>${GAS[k].name} (${plain(fH(GAS[k].f))})</option>`).join('');
     $('dist-cmp').innerHTML = '<option value="">no other gas</option>' + EX_GASES.filter(k => k !== e.gas).map(k => `<option value="${k}" ${e.cmp === k ? 'selected' : ''}>${GAS[k].name} (${plain(fH(GAS[k].f))})</option>`).join('');
-    $('dist-pin').textContent = e.pin ? '✕ CLEAR PINNED CURVE' : '📌 PIN THIS CURVE';
+    $('dist-pin').textContent = e.pin ? '✕ UNPIN CURVE' : '📌 PIN CURVE';
+    const has = !!e.cmp && e.cmp !== e.gas, mb = $('dist-mix'); mb.disabled = !has; mb.setAttribute('aria-pressed', !!exMix());
+    mb.innerHTML = !has ? '➕ ADD 2ND GAS TO CONTAINER' : e.mix ? `✕ REMOVE ${fH(GAS[e.cmp].f)}` : `➕ ADD ${fH(GAS[e.cmp].f)} TO CONTAINER`;
+    mb.title = has ? 'Swap half of the gas in the container for the second gas, so the two can be watched side by side' : 'Choose a gas to compare with first';
 }
-function setExGas(k) { const e = S.ex; e.gas = k; if (e.cmp === k) e.cmp = ''; if ($('ex-gas')) $('ex-gas').value = k; exCommit(); renderHead(); }
+function setExGas(k) { const e = S.ex; e.gas = k; if (e.cmp === k) { e.cmp = ''; e.mix = false; } if ($('ex-gas')) $('ex-gas').value = k; exCommit(); renderHead(); }
 function initExplore() {
-    $('g-view').addEventListener('click', ev => { const bt = ev.target.closest('button'); if (!bt || !S.ex) return; S.ex.view = bt.dataset.v; renderHead(); updateUI(); gDirty = true; });
+    $('g-view').addEventListener('click', ev => { const bt = ev.target.closest('button'); if (!bt || !S.ex) return; S.ex.view = bt.dataset.v; renderHead(); updateUI(); exSync(); gDirty = true; });
     $('dist-gas').addEventListener('change', ev => setExGas(ev.target.value));
-    $('dist-cmp').addEventListener('change', ev => { S.ex.cmp = ev.target.value; gDirty = true; });
+    $('dist-cmp').addEventListener('change', ev => { S.ex.cmp = ev.target.value; if (!S.ex.cmp) S.ex.mix = false; gDirty = true; distSync(); exSync(); });
+    $('dist-mix').addEventListener('click', () => { S.ex.mix = !S.ex.mix; gDirty = true; distSync(); exSync(); });
     $('dist-pin').addEventListener('click', () => { const e = S.ex; e.pin = e.pin ? null : { gas: e.gas, T: e.T }; distSync(); gDirty = true; });
     const x = $('explore');
     x.addEventListener('input', ev => { const el = ev.target; if (el.type === 'range' && el.dataset.ex) setEx(el.dataset.ex, +el.value); });
@@ -1589,52 +1625,79 @@ function seedParts() {
     for (let i = 0; i < N; i++) sim.parts.push(newPart(PR + Math.random() * (LW - 2 * PR), PR + Math.random() * (h - 2 * PR)));
     sim.h = h;
 }
+// When two gases share the container, the heavier gas is drawn larger and the lighter one smaller, and the difference in size grows with the ratio of their molar masses
+// (nearly equal masses give nearly equal spheres; a ratio of about 12 or more gives the largest difference). Returns [size of the container gas, size of the second gas].
+function mixR(p, mixKey) {
+    if (!mixKey) return null;
+    const MA = p.gas.M, MB = GAS[mixKey].M, ratio = clamp(Math.pow(Math.max(MA, MB) / Math.min(MA, MB), 0.35), 1, 2.4), big = 1.02 * Math.sqrt(ratio), small = 1.02 / Math.sqrt(ratio);
+    return MB > MA ? [small, big] : [big, small];
+}
 function flash(x, y) { if (sim.flashes.length < 90) sim.flashes.push({ x, y, a: 0 }); }
 function stepSim(dt) {
     const p = S.pb, st = stateAt(p, S.t), h = Math.max(LH * st.V / p.Vcap, 2 * PR + 2), sp = spd(p, st.T), N = targetN(st.n), P = sim.parts, run = S.phase === 'running' || (!!p.explore && !!p.pipe);
     if (sim.h && Math.abs(h - sim.h) > 1e-9) { const k = (h - 2 * PR) / (sim.h - 2 * PR); for (const q of P) q.y = PR + (q.y - PR) * k; }       // the whole sample is squeezed or stretched with the piston, so nothing piles up against it
     sim.h = h;
+    // In explore mode a second gas can share the container (half of the spheres). A sphere of the second gas carries b = true. Velocities are stored in units of each gas's own average speed,
+    // so a b sphere really moves kB times as fast as its numbers say, and its mass is 1 / kB² of the first gas's.
+    const mixKey = p.explore ? exMix() : null, NB = mixKey ? Math.floor(N / 2) : 0, NT = [N - NB, NB], kB = mixKey ? Math.sqrt(p.gas.M / GAS[mixKey].M) : 1;
+    const rf = mixR(p, mixKey), wr = q => rf ? PR * rf[q.b ? 1 : 0] : PR;
     // gas is added and removed through the gas line while a run is playing; at any other time the count is simply set
-    const rnd = () => newPart(PR + Math.random() * (LW - 2 * PR), PR + Math.random() * (h - 2 * PR));
-    let live = 0, leaving = 0; for (const q of P) { if (q.leaving) leaving++; else live++; }
-    const inbound = sim.pipe.filter(q => q.dir > 0);
-    if (run) {
-        if (live + inbound.length < N && inbound.every(q => q.d >= 2 * PR)) sim.pipe.push({ d: 0, dir: 1 });
-        if (live > N && leaving < (p.explore ? 14 : 6)) { let best = null, bd = 1e9; for (const q of P) { if (q.leaving) continue; const d = Math.hypot(q.x - PIPE.xo, q.y); if (d < bd) { bd = d; best = q; } } if (best) best.leaving = true; }
-    } else {
-        for (let i = live + inbound.length; i < N; i++) P.push(rnd());
-        for (let i = P.length - 1; i >= 0 && live > N; i--) if (!P[i].leaving) { P.splice(i, 1); live--; }
+    const rnd = b => { const q = newPart(PR + Math.random() * (LW - 2 * PR), PR + Math.random() * (h - 2 * PR)); if (b) q.b = true; return q; };
+    const live = [0, 0], inb = [0, 0]; let leaving = 0; for (const q of P) { if (q.leaving) leaving++; else live[q.b ? 1 : 0]++; }
+    for (const q of sim.pipe) if (q.dir > 0) inb[q.b ? 1 : 0]++;
+    for (const s of [0, 1]) {
+        if (run) {
+            if (live[s] + inb[s] < NT[s] && sim.pipe.every(q => q.dir < 0 || q.d >= 2 * PR)) { sim.pipe.push({ d: 0, dir: 1, b: !!s }); inb[s]++; }
+            if (live[s] > NT[s] && leaving < (p.explore ? 14 : 6)) { let best = null, bd = 1e9; const any = !!mixKey || !!s;        // when two gases are being swapped, spheres leave from all over the container, so the gases end up mixed rather than side by side
+                for (const q of P) { if (q.leaving || !!q.b !== !!s) continue; const d = any ? Math.random() : Math.hypot(q.x - PIPE.xo, q.y); if (d < bd) { bd = d; best = q; } } if (best) { best.leaving = true; leaving++; live[s]--; } }
+        } else {
+            for (let i = live[s] + inb[s]; i < NT[s]; i++) { P.push(rnd(!!s)); live[s]++; }
+            for (let i = P.length - 1; i >= 0 && live[s] > NT[s]; i--) if (!P[i].leaving && !!P[i].b === !!s) { P.splice(i, 1); live[s]--; }
+        }
     }
-    const pv = PIPE.speed * Math.max(1, S.speed, p.explore ? Math.min(6, Math.abs(N - live) / 5) : 1) * dt;
+    const short = Math.abs(NT[0] - live[0]) + Math.abs(NT[1] - live[1]);
+    const pv = PIPE.speed * Math.max(1, S.speed, p.explore ? Math.min(6, short / 5) : 1) * dt;
     for (const q of sim.pipe) q.d += q.dir * pv;
-    for (const q of sim.pipe) if (q.dir > 0 && q.d >= pipeLen && live < N) { P.push(newPart(PIPE.xo, PR + 1, Math.PI / 2 + (Math.random() - 0.5) * 1.6)); live++; }
+    for (const q of sim.pipe) { const s = q.b ? 1 : 0; if (q.dir > 0 && q.d >= pipeLen && live[s] < NT[s]) { const n = newPart(PIPE.xo, PR + 1, Math.PI / 2 + (Math.random() - 0.5) * 1.6); if (s) n.b = true; { const own = Math.max(20, Math.hypot(n.vx, n.vy) * sp * SCREEN * (s ? kB : 1)), dist = (0.25 + 0.95 * Math.random()) * Math.min(LW, 1.6 * h + 0.3 * LW); n.boost = Math.max(1, dist / (0.8 * own)); n.free = dist / (own * n.boost); } P.push(n); live[s]++; } }       // a sphere fresh from the gas line coasts some way across before it starts colliding, so new gas spreads through the container instead of piling up at the inlet (a slow, heavy gas is hurried along for that first stretch, like a jet from the tank)
     sim.pipe = sim.pipe.filter(q => (q.dir > 0 ? q.d < pipeLen : q.d > 0));
     for (let i = P.length - 1; i >= 0; i--) {
         const q = P[i]; if (!q.leaving) continue;
         const dx = PIPE.xo - q.x, dy = PR - q.y, d = Math.hypot(dx, dy), stepLen = Math.max(sp * 1.4, 170) * Math.max(1, S.speed, p.explore ? 3 : 1) * dt;
-        if (d <= stepLen + 2) { P.splice(i, 1); sim.pipe.push({ d: pipeLen, dir: -1 }); } else { q.x += dx / d * stepLen; q.y += dy / d * stepLen; const sxy = Math.hypot(q.vx, q.vy) || 0.5; q.vx = dx / d * sxy; q.vy = dy / d * sxy; }
+        if (d <= stepLen + 2) { P.splice(i, 1); sim.pipe.push({ d: pipeLen, dir: -1, b: !!q.b }); } else { q.x += dx / d * stepLen; q.y += dy / d * stepLen; const sxy = Math.hypot(q.vx, q.vy) || 0.5; q.vx = dx / d * sxy; q.vy = dy / d * sxy; }
     }
-    for (const q of P) {
-        if (q.leaving) continue;
-        q.x += q.vx * sp * SCREEN * dt; q.y += q.vy * sp * SCREEN * dt;
-        if (q.x < PR) { q.x = PR; q.vx = Math.abs(q.vx); flash(0, q.y); } else if (q.x > LW - PR) { q.x = LW - PR; q.vx = -Math.abs(q.vx); flash(LW, q.y); }
-        if (q.y < PR) { q.y = PR; q.vy = Math.abs(q.vy); flash(q.x, 0); } else if (q.y > h - PR) { q.y = h - PR; q.vy = -Math.abs(q.vy); flash(q.x, h); }
-    }
-    // Collisions between particles. They all have the same mass, so two colliding spheres simply swap the parts of their velocities that lie along the line joining them: an elastic
-    // collision, which keeps the total kinetic energy (and so the temperature) unchanged. When the gas is squeezed so tightly that drawn spheres cannot avoid overlapping, the collision distance shrinks to match.
-    const dc = Math.min(2 * PR * (GAS_R[p.gasKey] || 1) * 0.96, 0.85 * Math.sqrt(LW * h / Math.max(1, P.length))), dc2 = dc * dc;
-    for (let a = 0; a < P.length; a++) {
-        const A = P[a]; if (A.leaving) continue;
-        for (let b = a + 1; b < P.length; b++) {
-            const B = P[b]; if (B.leaving) continue;
-            const dx = B.x - A.x, dy = B.y - A.y; if (dx > dc || dx < -dc || dy > dc || dy < -dc) continue;
-            const d2 = dx * dx + dy * dy; if (d2 >= dc2 || d2 < 1e-6) continue;
-            const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, rel = (B.vx - A.vx) * nx + (B.vy - A.vy) * ny; if (rel >= 0) continue;        // already moving apart
-            A.vx += rel * nx; A.vy += rel * ny; B.vx -= rel * nx; B.vy -= rel * ny;                                                         // the hidden z motion is left as it was
-            const push = Math.min(1.5, (dc - d) / 2); A.x -= dx / d * push; A.y -= dy / d * push; B.x += dx / d * push; B.y += dy / d * push;
+    // Collisions between particles: elastic, so the total kinetic energy (and so the temperature) is unchanged. Two spheres of the same gas simply swap the parts of their velocities that lie
+    // along the line joining them; a light and a heavy sphere share the change in proportion to their masses. When the gas is squeezed so tightly that drawn spheres cannot avoid overlapping, the collision distance shrinks to match.
+    const r0 = rf ? rf[0] : (GAS_R[p.gasKey] || 1), r1 = rf ? rf[1] : r0, rmean = (r0 * NT[0] + r1 * NT[1]) / Math.max(1, N);
+    const crowd = Math.min(1, 0.85 * Math.sqrt(LW * h / Math.max(1, P.length)) / (2 * PR * rmean * 0.96)), dPair = [2 * PR * r0 * 0.96 * crowd, PR * (r0 + r1) * 0.96 * crowd, 2 * PR * r1 * 0.96 * crowd], dmax = Math.max(dPair[0], dPair[2]);
+    // Fast, light gases can cross a sphere's width in one frame, so the motion is taken in several smaller steps: no collision is skipped, and light and heavy spheres share energy evenly.
+    const sub = clamp(Math.ceil(sp * SCREEN * Math.max(1, kB) * 1.5 * dt / (0.3 * Math.min(dPair[0], dPair[2]))), 1, 10), dts = dt / sub;
+    for (let it = 0; it < sub; it++) {
+        for (const q of P) {
+            if (q.leaving) continue;
+            const v = sp * SCREEN * dts * (q.b ? kB : 1) * (q.free > 0 ? q.boost : 1), r = wr(q);
+            q.x += q.vx * v; q.y += q.vy * v; if (q.free > 0) q.free -= dts;
+            if (q.x < r) { q.x = r; q.vx = Math.abs(q.vx); flash(0, q.y); } else if (q.x > LW - r) { q.x = LW - r; q.vx = -Math.abs(q.vx); flash(LW, q.y); }
+            if (q.y < r) { q.y = r; q.vy = Math.abs(q.vy); flash(q.x, 0); } else if (q.y > h - r) { q.y = h - r; q.vy = -Math.abs(q.vy); flash(q.x, h); }
         }
+        for (let a = 0; a < P.length; a++) {
+            const A = P[a]; if (A.leaving || A.free > 0) continue;
+            for (let b = a + 1; b < P.length; b++) {
+                const B = P[b]; if (B.leaving || B.free > 0) continue;
+                const dx = B.x - A.x, dy = B.y - A.y; if (dx > dmax || dx < -dmax || dy > dmax || dy < -dmax) continue;
+                const dc = dPair[(A.b ? 1 : 0) + (B.b ? 1 : 0)], d2 = dx * dx + dy * dy; if (d2 >= dc * dc || d2 < 1e-6) continue;
+                const d = Math.sqrt(d2), ux = dx / d, uy = dy / d, kA = A.b ? kB : 1, kC = B.b ? kB : 1, mA = 1 / (kA * kA), mC = 1 / (kC * kC);
+                const wx = B.vx * kC - A.vx * kA, wy = B.vy * kC - A.vy * kA; if (wx * ux + wy * uy >= 0) continue;         // already moving apart
+                // The spheres are found slightly overlapped, a moment after they touched. Step back to that moment to get the true line of centres, so that fast and slow collisions are treated alike.
+                let nx = ux, ny = uy; const vs = sp * SCREEN, W2 = (wx * wx + wy * wy) * vs * vs, DW = (dx * wx + dy * wy) * vs;
+                if (W2 > 1e-9) { const tau = Math.min(dts, (DW + Math.sqrt(DW * DW + W2 * (dc * dc - d2))) / W2), px = dx - wx * vs * tau, py = dy - wy * vs * tau, pl = Math.hypot(px, py); if (pl > 1e-6) { nx = px / pl; ny = py / pl; } }
+                const rel = wx * nx + wy * ny; if (rel >= 0) continue;
+                const jA = 2 * mC / (mA + mC) * rel / kA, jC = 2 * mA / (mA + mC) * rel / kC;                               // the hidden z motion is left as it was
+                A.vx += jA * nx; A.vy += jA * ny; B.vx -= jC * nx; B.vy -= jC * ny;
+                const push = Math.min(1.5, (dc - d) / 2); A.x -= ux * push; A.y -= uy * push; B.x += ux * push; B.y += uy * push;
+            }
+        }
+        for (const q of P) if (!q.leaving) { const r = wr(q); q.x = clamp(q.x, r, LW - r); q.y = clamp(q.y, r, Math.max(r, h - r)); }        // nudging colliding spheres apart must not push one through a wall
     }
-    for (const q of P) if (!q.leaving) { q.x = clamp(q.x, PR, LW - PR); q.y = clamp(q.y, PR, Math.max(PR, h - PR)); }        // nudging colliding spheres apart must not push one through a wall
     for (const f of sim.flashes) f.a += dt / 0.3;
     sim.flashes = sim.flashes.filter(f => f.a < 1);
 }
@@ -1653,7 +1716,7 @@ function sizeCanvas(c) {
     const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); return [ctx, W, H];
 }
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-const ICE = Array.from({ length: 40 }, (v, i) => ({ u: (i * 0.61803) % 1, w: 11 + ((i * 7) % 6), rot: ((i * 37) % 50 - 25) / 100, row: i % 2 }));     // fixed "random" ice cubes
+const iceAt = i => ({ u: (i * 0.61803) % 1, w: 11 + ((i * 7) % 6), rot: ((i * 37) % 50 - 25) / 100, row: i % 2 });     // fixed "random" ice cubes, as many as the tray needs
 function drawHeat(ctx, heat, hx0, hx1, x0, cw, yb, yp, now) {
     const w = hx1 - hx0;
     if (heat > 0) {
@@ -1674,12 +1737,12 @@ function drawHeat(ctx, heat, hx0, hx1, x0, cw, yb, yp, now) {
         }
     } else {
         // ice bath: a tray of cold water packed with ice
-        const ty = yb + 5, th = 34, tx0 = hx0 - 10, tw = w + 20;
+        const ty = yb + 3, th = 36, tx0 = hx0 - 12, tw = w + 24;
         ctx.fillStyle = 'rgba(14,116,144,0.35)'; ctx.strokeStyle = 'rgba(125,211,252,0.8)'; ctx.lineWidth = 1.5; rr(ctx, tx0, ty, tw, th, 5); ctx.fill(); ctx.stroke();
         ctx.save(); rr(ctx, tx0 + 1, ty + 1, tw - 2, th - 2, 4); ctx.clip();
         const per = Math.max(4, Math.floor(tw / 15));
-        for (let i = 0; i < Math.min(ICE.length, per * 2); i++) {
-            const c = ICE[i], cx = tx0 + 8 + ((i >> 1) + c.u * 0.6) * (tw - 16) / per, cy = ty + 9 + c.row * 15 + Math.sin(now / 900 + i) * 0.8;
+        for (let i = 0; i < per * 2; i++) {
+            const c = iceAt(i), cx = tx0 + 8 + ((i >> 1) + c.u * 0.6) * (tw - 16) / per, cy = ty + 9 + c.row * 15 + Math.sin(now / 900 + i) * 0.8;
             ctx.save(); ctx.translate(cx, cy); ctx.rotate(c.rot);
             const g = ctx.createLinearGradient(-c.w / 2, -c.w / 2, c.w / 2, c.w / 2); g.addColorStop(0, 'rgba(240,249,255,0.95)'); g.addColorStop(1, 'rgba(125,211,252,0.6)');
             ctx.fillStyle = g; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1; rr(ctx, -c.w / 2, -c.w / 2, c.w, c.w, 2.5); ctx.fill(); ctx.stroke();
@@ -1713,12 +1776,13 @@ function drawPV(now) {
     ctx.fillStyle = '#070d1c'; ctx.fillRect(x0, yt - 10, cw, ch + 10);
     ctx.fillStyle = 'rgba(45,212,191,0.08)'; ctx.fillRect(x0, yp, cw, h);
     ctx.save(); ctx.beginPath(); ctx.rect(x0, yp, cw, h); ctx.clip();
-    const sp = spd(p, st.T), r = PR * s * (GAS_R[p.gasKey] || 1), tint = p.explore && S.ex.view === 'dist' ? mbSpeeds(st.T, p.gas.M).avg / (distAxes(S.ex).xmax * TINT_SPAN) : 0;
+    const mixKey = p.explore ? exMix() : null, rf = mixR(p, mixKey), kB = mixKey ? Math.sqrt(p.gas.M / GAS[mixKey].M) : 1;
+    const sp = spd(p, st.T), r1 = PR * s * (GAS_R[p.gasKey] || 1), tint = p.explore && S.ex.view === 'dist' && !mixKey ? mbSpeeds(st.T, p.gas.M).avg / (distAxes(S.ex).xmax * TINT_SPAN) : 0;
     ctx.lineCap = 'round';
     for (const q of sim.parts) {
-        const x = PX(q.x), y = PY(q.y), tl = sp * SCREEN * 0.07 * s, f3d = spd3(q);
-        ctx.strokeStyle = tint ? speedColor(f3d * tint, 0.3) : 'rgba(45,212,191,0.28)'; ctx.lineWidth = r * 1.1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - q.vx * tl, y + q.vy * tl); ctx.stroke();
-        ctx.fillStyle = tint ? speedColor(f3d * tint) : '#19b0a6'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+        const two = rf || q.b, r = rf ? PR * s * rf[q.b ? 1 : 0] : r1, x = PX(q.x), y = PY(q.y), tl = Math.min(sp * SCREEN * 0.07 * s * (q.b ? kB : 1), 30 * s / Math.max(0.3, Math.hypot(q.vx, q.vy))), f3d = spd3(q);          // with two gases in the container, color says which gas: teal and orange, as on the graph
+        ctx.strokeStyle = tint ? speedColor(f3d * tint, 0.3) : two && q.b ? 'rgba(251,146,60,0.3)' : 'rgba(45,212,191,0.28)'; ctx.lineWidth = Math.min(r, r1) * (rf ? 0.8 : 1.1); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - q.vx * tl, y + q.vy * tl); ctx.stroke();
+        ctx.fillStyle = tint ? speedColor(f3d * tint) : two && q.b ? '#f08a33' : '#19b0a6'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
         ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.arc(x - r * 0.32, y - r * 0.34, r * 0.34, 0, 7); ctx.fill();
     }
     ctx.restore();
@@ -1746,7 +1810,7 @@ function drawPV(now) {
     const dT = b.T - a.T; let heat = 0;            // 1 burner lit, 0.5 burner off, -1 ice bath
     if (p.explore) heat = now - S.ex.heatAt < 1000 ? S.ex.heatDir : EX_VARS[S.ex.law].includes('T') ? 0.5 : 0;
     else if (dT > 0.5) heat = run ? 1 : 0.5; else if (dT < -0.5) heat = run || (S.t > 0 && S.ran) ? -1 : 0;
-    if (heat) drawHeat(ctx, heat, p.pipe ? x0 + 44 * s : x0 + 6, x0 + cw - 6, x0, cw, yb, yp, now);
+    if (heat) drawHeat(ctx, heat, heat > 0 && hasPipe ? x0 + 44 * s : x0 + 6, x0 + cw - 6, x0, cw, yb, yp, now);
     if (Math.abs(heat) === 1) { ctx.fillStyle = heat > 0 ? '#fdba74' : '#93c5fd'; ctx.font = `700 12px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText(heat > 0 ? 'heating' : 'cooling', x0 + cw + 10, yb + 34); }
     // the gas line under the floor: gas is added or removed through it during a run
     if (p.pipe || Math.abs(b.n - a.n) > 1e-12) {
@@ -1754,8 +1818,8 @@ function drawPV(now) {
         const line = (col, w) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(PX(q1[0]), PY(q1[1])); ctx.lineTo(ox, yb + 3); ctx.stroke(); };
         line('#64748b', pw); line('#0b1326', pw - 4);
         ctx.strokeStyle = '#0b1326'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(ox - (pw - 4) / 2, yb + 2); ctx.lineTo(ox + (pw - 4) / 2, yb + 2); ctx.stroke();       // the opening in the floor
-        const pr = Math.min(r, (pw - 5) / 2);
-        for (const q of sim.pipe) { const [lx, ly] = pipePos(clamp(q.d, 0, pipeLen)); ctx.fillStyle = '#19b0a6'; ctx.beginPath(); ctx.arc(PX(lx), PY(ly), pr, 0, 7); ctx.fill(); }
+        const pr = Math.min(r1, (pw - 5) / 2);
+        for (const q of sim.pipe) { const [lx, ly] = pipePos(clamp(q.d, 0, pipeLen)); ctx.fillStyle = q.b ? '#f08a33' : '#19b0a6'; ctx.beginPath(); ctx.arc(PX(lx), PY(ly), pr, 0, 7); ctx.fill(); }
         if (inn) { const tw = Math.max(20, 28 * s), th = Math.max(26, 36 * s); ctx.fillStyle = '#475569'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; rr(ctx, fx - tw, fy - th / 2, tw, th, 5 * s); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#e2e8f0'; ctx.font = `700 ${Math.max(8, 10 * s)}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('gas', fx - tw / 2, fy + 3); }
         else { ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(fx - 4, fy); ctx.lineTo(fx - 20, fy); ctx.moveTo(fx - 14, fy - 5); ctx.lineTo(fx - 20, fy); ctx.lineTo(fx - 14, fy + 5); ctx.stroke(); }
         const vx = PX((q0[0] + q1[0]) / 2), flowing = run || sim.pipe.length > 0;
@@ -1764,7 +1828,7 @@ function drawPV(now) {
     }
 
     // pressure gauge
-    const rg = narrow ? 36 : clamp((sideW - 76) / 2, 28, 60), tx = W - 30, gx = narrow ? x0 + cw - rg - 2 : W - sideW + rg + 4, gy = narrow ? 46 + rg : padT + rg - 22, big = rg > 44;
+    const rg = narrow ? 36 : Math.min(clamp((sideW - 76) / 2, 28, 60), Math.max(24, (H - padT - 2) / 2)), tx = W - 30, gx = narrow ? x0 + cw - rg - 2 : W - sideW + rg + 4, gy = narrow ? 64 + rg : padT + rg - 4, big = rg > 44;
     ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(x0 + cw + 4, yb - 10);
     if (narrow) { ctx.lineTo(x0 + cw + 13, yb - 10); ctx.lineTo(x0 + cw + 13, gy); ctx.lineTo(gx + rg, gy); } else { ctx.lineTo(gx, yb - 10); ctx.lineTo(gx, gy + rg); }
     ctx.stroke();
@@ -1775,7 +1839,7 @@ function drawPV(now) {
     if (!hidP) { const an = ang(clamp(dnow(p, 'P', st.P) / Pd, 0, 1)); ctx.strokeStyle = '#f87171'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(gx - Math.cos(an) * 6, gy - Math.sin(an) * 6); ctx.lineTo(gx + Math.cos(an) * (rg - 11), gy + Math.sin(an) * (rg - 11)); ctx.stroke(); }
     ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(gx, gy, 4, 0, 7); ctx.fill();
     ctx.font = `600 ${big ? 11 : 9.5}px ${FONT}`; ctx.fillStyle = '#94a3b8'; ctx.fillText(duNow(p, 'P'), gx, gy + rg * 0.62);
-    ctx.font = `700 14px ${FONT}`; ctx.fillStyle = hidP ? '#fde047' : '#fff'; ctx.fillText(hidP ? 'P = ?' : `P = ${plain(f3(dnow(p, 'P', st.P)))} ${duNow(p, 'P')}`, gx, gy + rg + 20);
+    ctx.font = `700 14px ${FONT}`; ctx.fillStyle = hidP ? '#fde047' : '#fff'; ctx.fillText(hidP ? 'P = ?' : `P = ${plain(f3(dnow(p, 'P', st.P)))} ${duNow(p, 'P')}`, gx, gy - rg - 9);
     // thermometer
     const Td = p.Tcap || niceMax(Math.max(a.T, b.T) * 1.12, 4), ts = niceStep(Td, 4), t0 = narrow ? 72 : padT - 6, t1 = yb - 40, hidT = isHidden('T');
     ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.8; rr(ctx, tx - 6, t0, 12, t1 - t0 + 8, 6); ctx.fill(); ctx.stroke();
@@ -2006,10 +2070,26 @@ function init() {
     // the divider between the two halves
     const gut = $('gutter'), main = $('main'), setSplit = pct => { main.style.setProperty('--split', clamp(pct, 28, 72) + '%'); gDirty = true; try { localStorage.setItem('gas-split', clamp(pct, 28, 72)); } catch (e) {} };
     try { const sv = +localStorage.getItem('gas-split'); if (sv) main.style.setProperty('--split', sv + '%'); } catch (e) {}
-    gut.addEventListener('pointerdown', e => { gut.setPointerCapture(e.pointerId); gut.classList.add('drag'); gut.onpointermove = ev => { const r = main.getBoundingClientRect(); setSplit((ev.clientX - r.left) / r.width * 100); }; });
+    const lSync = () => { const off = main.classList.contains('col-left'), st = window.matchMedia('(max-width: 920px)').matches, bt = $('col-left'); bt.textContent = st ? (off ? '▾ SHOW PROBLEM PANEL' : '▴ HIDE PROBLEM PANEL') : (off ? 'SHOW LEFT PANEL' : 'HIDE LEFT PANEL'); bt.setAttribute('aria-expanded', !off); bt.title = off ? 'Bring the panel back' : 'Fold this panel away to give the simulation and the graph the whole window'; gDirty = true; };
+    $('col-left').addEventListener('click', () => { main.classList.toggle('col-left'); lSync(); });
+    window.addEventListener('resize', lSync); lSync();
+    gut.addEventListener('pointerdown', e => { if (e.target.closest('button') || main.classList.contains('col-left') || window.matchMedia('(max-width: 920px)').matches) return; gut.setPointerCapture(e.pointerId); gut.classList.add('drag'); gut.onpointermove = ev => { const r = main.getBoundingClientRect(); setSplit((ev.clientX - r.left) / r.width * 100); }; });
     gut.addEventListener('pointerup', () => { gut.classList.remove('drag'); gut.onpointermove = null; });
-    gut.addEventListener('dblclick', () => setSplit(50));
-    gut.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const cur = parseFloat(getComputedStyle(main).getPropertyValue('--split')) || 50; setSplit(cur + (e.key === 'ArrowLeft' ? -2 : 2)); } });
+    gut.addEventListener('dblclick', e => { if (!e.target.closest('button')) setSplit(50); });
+    gut.addEventListener('keydown', e => { if (e.target === gut && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { const cur = parseFloat(getComputedStyle(main).getPropertyValue('--split')) || 50; setSplit(cur + (e.key === 'ArrowLeft' ? -2 : 2)); } });
+    // the border between the simulation and the graph: drag to resize, buttons to hide either one
+    const vg = $('vgutter'), right = $('right'), stacked = () => window.matchMedia('(max-width: 920px)').matches, save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+    const vSync = () => { const t = right.classList.contains('col-top'), b = right.classList.contains('col-bot'); $('col-top').textContent = t ? '▾ SHOW SIMULATION' : '▴ HIDE SIMULATION'; $('col-top').setAttribute('aria-expanded', !t); $('col-bot').textContent = b ? '▴ SHOW GRAPH' : '▾ HIDE GRAPH'; $('col-bot').setAttribute('aria-expanded', !b); gDirty = true; };
+    const setV = pct => { pct = clamp(pct, 18, 82); right.classList.remove('col-top', 'col-bot'); right.style.setProperty('--rt', pct + 'fr'); right.style.setProperty('--rb', (100 - pct) + 'fr'); save('gas-vsplit', pct); vSync(); };
+    const vDrag = y => { const r = right.getBoundingClientRect(); if (stacked()) { right.classList.remove('col-top'); right.style.setProperty('--rxh', clamp(y - $('rxn-panel').getBoundingClientRect().top - 11, 320, 1100) + 'px'); vSync(); } else setV((y - r.top) / r.height * 100); };
+    try { const sv = +localStorage.getItem('gas-vsplit'); if (sv) { right.style.setProperty('--rt', sv + 'fr'); right.style.setProperty('--rb', (100 - sv) + 'fr'); } } catch (e) {}
+    vg.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; e.preventDefault(); vg.setPointerCapture(e.pointerId); vg.classList.add('drag'); vg.onpointermove = ev => vDrag(ev.clientY); });
+    const vEnd = () => { vg.classList.remove('drag'); vg.onpointermove = null; }; vg.addEventListener('pointerup', vEnd); vg.addEventListener('pointercancel', vEnd);
+    vg.addEventListener('dblclick', e => { if (e.target.closest('button')) return; right.style.removeProperty('--rxh'); setV(57.4); });
+    vg.addEventListener('keydown', e => { if (e.target !== vg || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; e.preventDefault(); const r = right.getBoundingClientRect(), cur = ($('rxn-panel').getBoundingClientRect().height + 11) / r.height * 100; if (!stacked()) setV(cur + (e.key === 'ArrowUp' ? -3 : 3)); });
+    $('col-top').addEventListener('click', () => { right.classList.remove('col-bot'); right.classList.toggle('col-top'); vSync(); });
+    $('col-bot').addEventListener('click', () => { right.classList.remove('col-top'); right.classList.toggle('col-bot'); vSync(); });
+    vSync();
     window.addEventListener('resize', () => { gDirty = true; });
 
     initExplore(); initPVDrag(); resetQ(); renderAll(); requestAnimationFrame(frame);

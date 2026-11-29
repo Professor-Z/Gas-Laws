@@ -537,6 +537,206 @@
     .chk.guide { background: #facc15; color: #1c1917; outline: 3px solid #fde047; outline-offset: 2px; animation: pulse-cont 1.3s ease-out infinite; }
     .chk.guide:hover { background: #fde047 !important; }
     @media (prefers-reduced-motion: reduce) { .fold, .cluster .slot { transition: none; } .chk.guide { animation: none; box-shadow: 0 0 14px 3px rgba(250,204,21,0.7); } }
+
+    .mdots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 0.3rem; }
+    .md { display: block; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #22c55e; background: transparent; }
+    .md.full { background: #22c55e; } .md.half { background: linear-gradient(90deg, #22c55e 50%, transparent 50%); }
+    .law-card.on .md { border-color: #bbf7d0; } .law-card.on .md.full { background: #bbf7d0; } .law-card.on .md.half { background: linear-gradient(90deg, #bbf7d0 50%, transparent 50%); }
+    html.light .law-card .md { border-color: #18a54c; } html.light .law-card .md.full { background: #18a54c; } html.light .law-card .md.half { background: linear-gradient(90deg, #18a54c 50%, transparent 50%); }
+    html.light .law-card.on .md { border-color: #000000; } html.light .law-card.on .md.full { background: #000000; } html.light .law-card.on .md.half { background: linear-gradient(90deg, #000000 50%, transparent 50%); }
+
+    /* light mode: warm colors stay orange instead of turning brown (generated) */
+    html.light #gutter:hover::before, html.light #gutter.drag::before, html.light #gutter:focus-visible::before { background:#a94d00; }
+    html.light .guide { outline:2px solid #a94d00; }
+    html.light #btn-play.guide, html.light .run-btn.guide { outline:3px solid #a34900; background:#a94d00; }
+    html.light #btn-play.guide:hover:not(:disabled), html.light .run-btn.guide:hover { background:#a34900; }
+    html.light .guide, html.light #btn-play.guide, html.light .run-btn.guide, html.light .cont.guide, html.light #btn-cont1.guide, html.light #btn-cont2.guide { box-shadow:0 0 14px 3px rgba(169,77,0,0.7); }
+    html.light #next-bar { border:2px solid #a94d00; color:#a34a00; }
+    html.light #next-bar .nb-l { color:#a94d00; }
+    html.light .worked { border:1.5px solid #a94d00; }
+    html.light .o-orange { border:1px solid #d15800; color:#bf5200; }
+    html.light .o-orange:hover:not(:disabled), html.light .o-orange.on { background:#ff7428; }
+    html.light .cont.guide, html.light #btn-cont1.guide, html.light #btn-cont2.guide { background:#a94d00; outline:3px solid #a34900; }
+    html.light .cont.guide:hover, html.light #btn-cont1.guide:hover, html.light #btn-cont2.guide:hover { background:#a34900 !important; }
+    html.light .o-yellow { border:1px solid #a94d00; color:#a34900; }
+    html.light .o-yellow:hover:not(:disabled), html.light .o-yellow.on { background:#bc6400; }
+    html.light .q-card.shown { border-color:#a94d00; }
+    html.light .coef-in { border:1.5px solid #a94d00; }
+    html.light .coef-in:focus { box-shadow:0 0 8px rgba(169,77,0,0.6); }
+    html.light .tile:hover:not(:disabled) { border-color:#a94d00; }
+    html.light .fact b { color:#a34900; }
+    html.light #equation .coef.q { color:#a34900; }
+    html.light .fb.info { color:#a34a00; border:1px solid #a94d00; }
+    html.light .hint { color:#a34a00; border:1px solid rgba(169,77,0,0.6); }
+    html.light #solution { border:1.5px solid #a94d00; box-shadow:0 0 14px rgba(169,77,0,0.25); }
+    html.light .sol-h { color:#a34900; }
+    html.light .step-h .num { background:#bc6400; }
+    html.light .think { color:#a34a00; border:1px dashed rgba(169,77,0,0.7); }
+    html.light .think .lbl { color:#a34900; }
+    html.light .da-res > b { background:rgba(169,77,0,0.22); }
+    html.light .ans-hl { background:rgba(169,77,0,0.22); }
+    html.light #pv-status.lockd { border-color:#a94d00; color:#a34a00; box-shadow:0 0 14px rgba(169,77,0,0.45); }
+    html.light #pv-caption { border:1.5px solid #a94d00; color:#a34a00; box-shadow:0 0 16px rgba(169,77,0,0.45); }
+    html.light .vars .unk { color:#a34900; }
+    html.light .idrow .chip.unk { border-color:#a94d00; color:#a34900; }
+    html.light table.cmp-t td.ch { color:#a34900; }
+    html.light .lg .val.q { color:#a34900; }
+    html.light .ex-row.dep { border-color:#a94d00; }
+    html.light .ex-row.dep .tag { color:#a34900; }
+    html.light #ex-info .k { color:#a34900; }
+    html.light .sw.b { background:#d15800; }
+    html.light .mixdot.b { background:#c95900; }
+    html.light #vgutter:hover .vg-grip, html.light #vgutter.drag .vg-grip, html.light #vgutter:focus-visible .vg-grip { background:linear-gradient(90deg, transparent, #a94d00 38%, #a94d00 62%, transparent); }
+    html.light .vg-btn:hover, html.light .vg-btn:focus-visible { background:#a94d00; border-color:#a94d00; }
+    html.light .cluster.c1 { border-color:#d15800; background:rgba(209,88,0,0.08); }
+    html.light .cluster.c1 .cl-h { background:#ff7e39; }
+    html.light .chk.guide { background:#a94d00; outline:3px solid #a34900; }
+    html.light .chk.guide:hover { background:#a34900 !important; }
+    html.light .chk.guide { box-shadow:0 0 14px 3px rgba(169,77,0,0.7); }
+    /* ───────── Light mode, as in the Lewis Dot Structure Builder: the page is inverted, and the colors below are chosen so that they read correctly once inverted ───────── */
+    #foot-r { justify-self: end; display: flex; gap: 0.5rem; align-items: center; }
+    #btn-theme { padding: 0.4rem 0.9rem; border-radius: 0.5rem; background: rgba(30,41,59,0.85); border: 1px solid #6b7280; color: #d1d5db; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; white-space: nowrap; }
+    #btn-theme:hover { background: #374151; color: #fff; }
+    @media (max-width: 920px) { #foot-r { grid-column: 2; } }
+    html.light body { background-color: #e6ecf5; }
+    html.light #app, html.light .modal-card { filter: invert(1) hue-rotate(180deg); }
+    html.light .emo { display: inline-block; filter: invert(1) hue-rotate(180deg); }
+    html.light .glass-panel { backdrop-filter: none; }
+    html.light #pv-wrap { box-shadow: none; }
+    html.light .modal { background: rgba(15,23,42,0.45); }
+    html.light .modal-card { box-shadow: none; }
+    html.light button:disabled { opacity: 0.45; }
+    html.light .glass-panel { background: rgba(3,5,8,0.97); border-color: #3f4c5e; }
+    html.light #pv-wrap { background: #000000; border-color: #6a788e; }
+    html.light #pv-status { background: #000000; border-color: #7f8fa6; color: #e1e9fc; }
+    html.light .t1 { color: #81b2ff; } html.light .t2 { color: #9fadc1; }
+    html.light .lt, html.light .rn { color: #81b2ff; }
+    html.light .num { background: #65a3ff; color: #000000; }
+    html.light .badge { color: #81b2ff; border-color: #65a3ff; }
+    html.light .link-btn, html.light .sec-h .chev { color: #81b2ff; }
+    html.light .g-title { color: #49bd9c; }
+    html.light .sec-h { color: #9fadc1; } html.light .sec.open > .sec-h { color: #e1e9fc; }
+    html.light .sec-h .sum, html.light .mode-note, html.light .sf { color: #9fadc1; }
+    html.light .sc-grp { color: #b3c1d5; }
+    html.light .law-card:not([data-un]), html.light .sc-opt, html.light .tile, html.light .opt, html.light select, html.light .num-in, html.light .coef-in { background: #000000; border-color: #7f8fa6; color: #e1e9fc; }
+    html.light .coef-in { border-color: #d16f00; }
+    html.light .law-card:not([data-un]) .le { color: #49bd9c; } html.light .law-card .lw { color: #b3c1d5; } html.light .law-card .lp { color: #9fadc1; }
+    html.light .sc-opt .mn { color: #49bd9c; }
+    html.light .law-card:not([data-un]):hover, html.light .sc-opt:hover, html.light .opt:hover:not(:disabled) { border-color: #65a3ff; }
+    html.light .law-card:not([data-un]).on, html.light .sc-opt.on:not([data-rx]), html.light .seg button.on, html.light .opt.sel { background: #81b2ff; border-color: #a9c5ff; color: #000000; }
+    html.light .law-card:not([data-un]).on .ln, html.light .law-card:not([data-un]).on .lw, html.light .law-card:not([data-un]).on .lp, html.light .sc-opt.on:not([data-rx]) .mf, html.light .sc-opt.on:not([data-rx]) .mn { color: #000000; }
+    html.light .law-card:not([data-un]).on .le { color: #002700; }
+    html.light .law-card.myst { border-color: #e989ff; } html.light .law-card.myst.on { background: #e989ff; border-color: #f99dff; }
+    html.light .sc-opt.done { background: #001b05; border-color: #18a54c; box-shadow: inset 4px 0 0 #18a54c; }
+    html.light .sc-opt .dn { color: #4bb673; }
+    html.light .sc-opt.done.on:not([data-rx]) { background: #81b2ff; border-color: #a9c5ff; box-shadow: inset 4px 0 0 #006e10; } html.light .sc-opt.done.on .dn { color: #002700; }
+    html.light .sc-opt[data-rx].on { background: #000000; box-shadow: 0 0 0 2px #65a3ff; } html.light .sc-opt[data-rx].done.on { box-shadow: inset 4px 0 0 #18a54c, 0 0 0 2px #65a3ff; }
+    html.light .seg button { background: #121820; color: #e1e9fc; }
+    html.light .opt.ans { background: #001b05; border-color: #18a54c; color: #e1e9fc; }
+    html.light .b-blue { background: #65a3ff; color: #000000; } html.light .b-blue:hover:not(:disabled) { background: #81b2ff; }
+    html.light .b-gray { background: #7f8fa6; color: #000000; } html.light .b-gray:hover:not(:disabled) { background: #9fadc1; }
+    html.light #btn-restart { border-color: #b3c1d5; }
+    html.light .o-emerald { border-color: #1cad80; color: #49bd9c; } html.light .o-emerald:hover:not(:disabled), html.light .o-emerald.on { background: #1cad80; color: #000000; }
+    html.light .o-purple { border-color: #e989ff; color: #f99dff; } html.light .o-purple:hover:not(:disabled), html.light .o-purple.on { background: #e989ff; color: #000000; }
+    html.light .o-pink { border-color: #ff80d0; color: #ff96db; } html.light .o-pink:hover:not(:disabled), html.light .o-pink.on { background: #ff80d0; color: #000000; }
+    html.light .o-red { border-color: #ff7878; color: #ff9191; } html.light .o-red:hover:not(:disabled), html.light .o-red.on { background: #ff7878; color: #000000; }
+    html.light .o-orange { border-color: #ff8f5a; color: #ffa482; } html.light .o-orange:hover:not(:disabled), html.light .o-orange.on { background: #ff8f5a; color: #000000; }
+    html.light .o-yellow { border-color: #ff7428; color: #ff8f5a; } html.light .o-yellow:hover:not(:disabled), html.light .o-yellow.on { background: #ff7428; color: #000000; }
+    html.light .pill-btn { background: #161d27; color: #e1e9fc; } html.light .pill-btn:hover:not(:disabled) { background: #273241; }
+    html.light #btn-instr { background: #161d27; color: #e1e9fc; border-color: #7f8fa6; } html.light #btn-instr:hover { background: #273241; color: #e1e9fc; }
+    html.light #open-info, html.light #btn-theme { background: #000000; border-color: #7f8fa6; color: #e1e9fc; } html.light #open-info:hover, html.light #btn-theme:hover { background: #121820; color: #e1e9fc; }
+    html.light #score { background: #000000; border-color: #505f74; color: #b3c1d5; } html.light #score b { color: #e1e9fc; }
+    html.light .vg-btn { background: #000000; border-color: #7f8fa6; color: #b3c1d5; }
+    html.light .vg-btn:hover, html.light .vg-btn:focus-visible { background: #ff7428; border-color: #ff7428; color: #000000; }
+    html.light #gutter::before { background: #505f74; }
+    html.light #gutter:hover::before, html.light #gutter.drag::before, html.light #gutter:focus-visible::before { background: #ff7428; }
+    html.light #vgutter .vg-grip { background: linear-gradient(90deg, transparent, #505f74 42%, #505f74 58%, transparent); }
+    html.light #vgutter:hover .vg-grip, html.light #vgutter.drag .vg-grip, html.light #vgutter:focus-visible .vg-grip { background: linear-gradient(90deg, transparent, #ff7428 38%, #ff7428 62%, transparent); }
+    @keyframes pulse-g { 0%, 100% { outline-color: rgba(24,165,76,0.6); box-shadow: 0 0 4px rgba(24,165,76,0.2); } 50% { outline-color: #18a54c; box-shadow: 0 0 12px 3px rgba(24,165,76,0.6); } }
+    @keyframes pulse-bgreen { 0% { box-shadow: 0 0 12px 4px rgba(0,142,39,0.95), 0 0 0 0 rgba(0,142,39,0.8); } 70% { box-shadow: 0 0 26px 10px rgba(0,142,39,0.9), 0 0 0 18px rgba(0,142,39,0); } 100% { box-shadow: 0 0 12px 4px rgba(0,142,39,0.95), 0 0 0 0 rgba(0,142,39,0); } }
+    html.light #next-bar { background: #001d03; border-color: #18a54c; color: #bde6ce; box-shadow: none; }
+    html.light #next-bar b { color: #ffffff; } html.light #next-bar .nb-l { color: #4bb673; }
+    html.light #next-bar.playable:hover { background: #002a07; }
+    html.light .guide { outline-color: #18a54c; animation: pulse-g 1.5s ease-in-out infinite; }
+    html.light .cont.guide, html.light #btn-cont1.guide, html.light #btn-cont2.guide, html.light .chk.guide, html.light #btn-play.guide, html.light .run-btn.guide { background: #008e27; color: #d1eedd; outline: 3px solid #18a54c; outline-offset: 2px; animation: pulse-bgreen 1.3s ease-out infinite; }
+    html.light .cont.guide:hover, html.light #btn-cont1.guide:hover, html.light #btn-cont2.guide:hover, html.light .chk.guide:hover, html.light #btn-play.guide:hover, html.light .run-btn.guide:hover { background: #18a54c !important; }
+    html.light .grp { background: rgba(0,0,0,0.75); border-color: #505f74; }
+    html.light .grp.cur { border-color: #65a3ff; } html.light .grp.done { border-color: #18a54c; }
+    html.light .grp-h { color: #e1e9fc; } html.light .grp-h .gs, html.light .grp-h .mk { color: #4bb673; }
+    html.light .q-card, html.light .mini, html.light .amt-row { background: #000000; border-color: #505f74; }
+    html.light .q-card.right { border-color: #18a54c; box-shadow: 0 0 10px rgba(24,165,76,0.3); }
+    html.light .q-card.warn { border-color: #ff7878; box-shadow: 0 0 10px rgba(255,120,120,0.3); }
+    html.light .q-card.shown { border-color: #ff7428; }
+    html.light .q-title { color: #cdd8ea; }
+    html.light .rule, html.light .problem, html.light .remind { background: #0a192d; border-color: #65a3ff; color: #a9c5ff; }
+    html.light .rule b, html.light .problem b, html.light .remind b { color: #e1e9fc; } html.light .problem .pf:not([style]) { color: #e1e9fc; } html.light .rule .lbl, html.light .problem .plbl, html.light .remind .lbl { color: #81b2ff; } html.light .problem .clue { color: #49bd9c; }
+    html.light .problem .dn-tag { color: #4bb673; }
+    html.light .given { background: #001b05; border-color: #18a54c; color: #8dcca6; }
+    html.light .fb.right { background: #001b05; border-color: #18a54c; color: #8dcca6; }
+    html.light .fb.warn { background: #2c1111; border-color: #ff7878; color: #ffc2c2; }
+    html.light .fb b, html.light .hint b { color: #ffffff; }
+    html.light .fb.info, html.light .hint, html.light .think { background: #281100; border-color: #ff7428; color: #ffd9cc; }
+    html.light .fb.step { background: #001b05; border-color: #18a54c; color: #8dcca6; box-shadow: none; }
+    html.light .worked, html.light #solution { background: #000000; border-color: #ff7428; box-shadow: none; } html.light .sol-h { color: #ff8f5a; }
+    html.light .worked .wl, html.light .step-b { color: #cdd8ea; }
+    html.light .ans-hl, html.light .da-res > b { background: rgba(255,116,40,0.22); color: #e1e9fc; }
+    html.light .end { background: #001b05; border-color: #18a54c; color: #8dcca6; }
+    html.light #pv-caption { background: #281100; border-color: #ff7428; color: #ffd9cc; box-shadow: none; }
+    html.light .cluster { background: rgba(0,0,0,0.6); }
+    html.light .cluster.on { box-shadow: 0 0 0 2px rgba(101,163,255,0.6); }
+    html.light .lg { background: #000000; border-color: #505f74; }
+    html.light .modal-foot button { background: #65a3ff; color: #000000; } html.light .modal-foot button:hover { background: #81b2ff; }
+    html.light .modal-card { background: #000000; border-color: #6a788e; color: #e1e9fc; }
+    html.light .modal-head, html.light .modal-foot { background: #0c121b; border-color: #3f4c5e; color: #e1e9fc; }
+    html.light .modal-body { color: #cdd8ea; } html.light .modal-body b, html.light .modal-body strong { color: #ffffff; }
+    html.light .modal-body.ref h3 { color: #49bd9c; }
+    html.light table.ref-t th { color: #b3c1d5; border-bottom-color: #7f8fa6; } html.light table.ref-t td { border-bottom-color: #232d39; color: #cdd8ea; }
+    html.light table.ref-t td.eqc, html.light table.ref-t.mm td:nth-child(even), html.light .modal-body.ref .eqline { color: #ffffff; }
+    html.light .modal-body.ref .note { color: #b3c1d5; }
+    html.light .modal-body .box { background: #070b0f; border-color: #505f74; }
+    html.light .law-card[data-un] { background: #000000; border-color: #505f74; border-left-color: var(--lv); }
+    html.light .law-card[data-un]:hover { background: #0b1017; border-color: var(--lvt); border-left-color: var(--lv); }
+    html.light .law-card[data-un].on { background: var(--lvt); border-color: var(--lvt); }
+    html.light .law-card[data-un].on .ln, html.light .law-card[data-un].on .lw, html.light .law-card[data-un].on .lp { color: #000000; opacity: 1; }
+    html.light .cluster.c0 { border-color: #058520; } html.light .cluster.c0 .cl-h { background: #002700; color: #8dcca6; } html.light .cluster.c0 .cl-h b { color: #bde6ce; }
+    @media (prefers-reduced-motion: reduce) { html.light .guide, html.light .cont.guide, html.light #btn-cont1.guide, html.light #btn-cont2.guide, html.light .chk.guide, html.light #btn-play.guide, html.light .run-btn.guide { animation: none; } }
+    /* ───────── Light mode, refined: colors written as they should appear on screen; converted at build time so they come out right through the inversion ───────── */
+    @keyframes lm-halo { 0%, 100% { box-shadow: 0 0 0 0 rgba(92,153,255,0.45), 0 2px 6px rgba(225,233,252,0.18); } 50% { box-shadow: 0 0 0 7px rgba(92,153,255,0), 0 2px 6px rgba(225,233,252,0.18); } }
+    @keyframes lm-ring { 0%, 100% { outline-color: rgba(68,139,255,0.55); } 50% { outline-color: #448bff; } }
+    html.light #next-bar { background: #040b14; border-color: #448bff; color: #a9c5ff; box-shadow: none; }
+    html.light #next-bar b { color: #e1e9fc; } html.light #next-bar .nb-l { color: #5c99ff; }
+    html.light #next-bar.playable:hover { background: #0a192d; }
+    html.light .guide { outline-color: #448bff; animation: lm-ring 2.2s ease-in-out infinite; }
+    html.light .cont.guide, html.light #btn-cont1.guide, html.light #btn-cont2.guide, html.light .chk.guide, html.light .run-btn.guide, html.light #btn-check2.go { background: #5c99ff; color: #000000; outline: none; animation: none; box-shadow: 0 2px 6px rgba(225,233,252,0.2); }
+    html.light #btn-play.guide { background: #5c99ff; color: #000000; outline: none; animation: none; box-shadow: 0 2px 6px rgba(225,233,252,0.2); }
+    html.light .cont.guide:hover, html.light #btn-cont1.guide:hover, html.light #btn-cont2.guide:hover, html.light .chk.guide:hover, html.light .run-btn.guide:hover, html.light #btn-play.guide:hover { background: #6fa6ff !important; }
+    html.light .problem .clue { color: #9fadc1; } html.light .problem { color: #cdd8ea; } html.light .problem b, html.light .problem .pf:not([style]) { color: #e1e9fc; }
+    html.light .g-title { color: #5c99ff; }
+    html.light .idrow .chip.unk { background: #0e0600; border-color: #e66003; color: #ff8f5a; }
+    html.light .law-card:not([data-un]) .le { color: #cdd8ea; } html.light .law-card:not([data-un]).on .le { color: #000000; } html.light .law-card:not([data-un]) .lw { color: #9fadc1; }
+    html.light .fb.right, html.light .end, html.light .given { background: #000900; border-color: #008e27; color: #8dcca6; }
+    html.light .q-card.right { border-color: #008e27; box-shadow: 0 0 0 3px rgba(0,142,39,0.15); }
+    html.light .grp.done { border-color: #004603; } html.light .grp-h .gs, html.light .grp-h .mk, html.light .sc-opt .dn, html.light .problem .dn-tag { color: #4bb673; }
+    html.light .sc-opt.done { background: #000900; border-color: #004603; box-shadow: inset 4px 0 0 #008e27; }
+    html.light .cluster { background: #000000; border-color: #232d39; }
+    html.light .cluster.on { border-color: #448bff; box-shadow: 0 0 0 2px rgba(68,139,255,0.25); }
+    html.light .cl-h { background: #0a192d; color: #a9c5ff; } html.light .cl-h b { color: #a9c5ff; }
+    /* the four levels: tinted cards in clearly different colors, filled solid when selected (gold stands in for yellow, which the light mode cannot show) */
+    html.light .law-card[data-un] { border: 1.5px solid var(--lb); border-left: 6px solid var(--lv); background: var(--lf); }
+    html.light .law-card[data-un] .ln { color: var(--lt); } html.light .law-card[data-un] .lw { color: #b3c1d5; } html.light .law-card[data-un] .lp { color: #7f8fa6; }
+    html.light .law-card[data-un]:hover { background: var(--lh); border-color: var(--lv); border-left-color: var(--lv); }
+    html.light .law-card[data-un].on { background: var(--lv); border-color: var(--lv); }
+    html.light .law-card[data-un].on .ln, html.light .law-card[data-un].on .lw, html.light .law-card[data-un].on .lp { color: #000000; opacity: 1; }
+    html.light .law-card.lv-mol { --lv: #18a54c; --lt: #4bb673; --lf: #000900; --lh: #001400; --lb: #002700; }
+    html.light .law-card.lv-g { --lv: #975700; --lt: #bb8b40; --lf: #0b0600; --lh: #1e1200; --lb: #3c2600; }
+    html.light .law-card.lv-vol { --lv: #ff7428; --lt: #ff8f5a; --lf: #0e0600; --lh: #200e00; --lb: #451e00; }
+    html.light .law-card.lv-sol { --lv: #ff7474; --lt: #ff9191; --lf: #140808; --lh: #2d1111; --lb: #531f1f; }
+    html.light .law-card.lv-g.on .ln, html.light .law-card.lv-g.on .lw, html.light .law-card.lv-g.on .lp { color: #000000; }
+    @media (prefers-reduced-motion: reduce) { html.light .guide, html.light .cont.guide, html.light #btn-cont1.guide, html.light #btn-cont2.guide, html.light .chk.guide, html.light #btn-play.guide, html.light .run-btn.guide { animation: none; } }
+    /* gas-only light colors */
+    html.light .cluster.c0 .cl-h { background: #001400; color: #74c392; } html.light .cluster.c0 .cl-h b { color: #8dcca6; } html.light .cluster.c0 { border-color: #004603; }
+    html.light .cluster.c1 .cl-h { background: #200e00; color: #ffa482; } html.light .cluster.c1 .cl-h b { color: #ffb499; } html.light .cluster.c1 { border-color: #763300; }
+    html.light .cluster.c2 .cl-h { background: #1a0f26; color: #f5abff; } html.light .cluster.c2 .cl-h b { color: #f6baff; } html.light .cluster.c2 { border-color: #55317b; }
 </style>
 </head>
 <body>
@@ -648,7 +848,7 @@
 <footer id="foot">
     <button id="btn-instr">INSTRUCTIONS</button>
     <div id="score" aria-label="Session score"></div>
-    <button id="open-info">ℹ️ About / Copyright</button>
+    <div id="foot-r"><button id="btn-theme" type="button"></button><button id="open-info">ℹ️ About / Copyright</button></div>
 </footer>
 </div>
 
@@ -681,13 +881,13 @@
             <table class="ref-t">
                 <tr><th>Law</th><th>Equation</th><th>Held constant</th><th>Relationship</th></tr>
                 <tr><td>Boyle's Law</td><td class="eqc">P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub></td><td>T, n</td><td>P and V: inverse</td></tr>
-                <tr><td>Charles's Law</td><td class="eqc"><span class="frac"><span>V<sub>1</sub></span><span>T<sub>1</sub></span></span> = <span class="frac"><span>V<sub>2</sub></span><span>T<sub>2</sub></span></span></td><td>P, n</td><td>V and T: direct</td></tr>
-                <tr><td>Gay-Lussac's Law</td><td class="eqc"><span class="frac"><span>P<sub>1</sub></span><span>T<sub>1</sub></span></span> = <span class="frac"><span>P<sub>2</sub></span><span>T<sub>2</sub></span></span></td><td>V, n</td><td>P and T: direct</td></tr>
+                <tr><td>Charles' Law</td><td class="eqc"><span class="frac"><span>V<sub>1</sub></span><span>T<sub>1</sub></span></span> = <span class="frac"><span>V<sub>2</sub></span><span>T<sub>2</sub></span></span></td><td>P, n</td><td>V and T: direct</td></tr>
+                <tr><td>Gay-Lussac Law</td><td class="eqc"><span class="frac"><span>P<sub>1</sub></span><span>T<sub>1</sub></span></span> = <span class="frac"><span>P<sub>2</sub></span><span>T<sub>2</sub></span></span></td><td>V, n</td><td>P and T: direct</td></tr>
                 <tr><td>Combined Gas Law</td><td class="eqc"><span class="frac"><span>P<sub>1</sub>V<sub>1</sub></span><span>T<sub>1</sub></span></span> = <span class="frac"><span>P<sub>2</sub>V<sub>2</sub></span><span>T<sub>2</sub></span></span></td><td>n</td><td>all three change</td></tr>
                 <tr><td>Avogadro's Law</td><td class="eqc"><span class="frac"><span>V<sub>1</sub></span><span>n<sub>1</sub></span></span> = <span class="frac"><span>V<sub>2</sub></span><span>n<sub>2</sub></span></span></td><td>P, T</td><td>V and n: direct</td></tr>
                 <tr><td>Ideal Gas Law</td><td class="eqc">PV = nRT</td><td>(one set of conditions)</td><td></td></tr>
             </table>
-            <p class="note">Subscript 1 = initial conditions, 2 = final conditions. <b>T must be in kelvin</b> in every gas law. In the two-state laws, P and V can be in any unit as long as it is the <b>same unit on both sides</b>. Gay-Lussac's law is also called the pressure–temperature law (or Amontons's law).</p>
+            <p class="note">Subscript 1 = initial conditions, 2 = final conditions. <b>T must be in kelvin</b> in every gas law. In the two-state laws, P and V can be in any unit as long as it is the <b>same unit on both sides</b>. Gay-Lussac law is also called the pressure–temperature law (or Amontons's law).</p>
 
             <h3>Useful forms of the ideal gas law</h3>
             <p class="note" style="margin:0 0 0.4rem"><b>P</b> pressure · <b>V</b> volume · <b>T</b> absolute temperature (K) · <b>n</b> amount of gas (mol) · <b>M</b> mass (g) · <b>MM</b> molar mass (g/mol) · <b>D</b> density (g/L)</p>
@@ -825,9 +1025,9 @@ const fromBase = (t, v, wu) => (t === 'P' ? v * PU[wu] : t === 'V' ? v * VU[wu] 
 const LAWS = {
     boyle: { name: "Boyle's Law", eq: 'P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>', konst: 'T and n', what: 'pressure and volume', rel: 'P and V are inversely proportional: P × V stays the same',
         kmt: 'With less room, the same particles hit the walls more often, so the pressure rises. With more room they hit less often, so it falls.' },
-    charles: { name: "Charles's Law", eq: `${frac('V<sub>1</sub>', 'T<sub>1</sub>')} = ${frac('V<sub>2</sub>', 'T<sub>2</sub>')}`, konst: 'P and n', what: 'volume and temperature', rel: 'V is directly proportional to T (in kelvin): V ÷ T stays the same',
+    charles: { name: "Charles' Law", eq: `${frac('V<sub>1</sub>', 'T<sub>1</sub>')} = ${frac('V<sub>2</sub>', 'T<sub>2</sub>')}`, konst: 'P and n', what: 'volume and temperature', rel: 'V is directly proportional to T (in kelvin): V ÷ T stays the same',
         kmt: 'Hotter particles move faster and push the piston outward until the pressure inside matches the outside again. Cooler particles let it move in.' },
-    gay: { name: "Gay-Lussac's Law", eq: `${frac('P<sub>1</sub>', 'T<sub>1</sub>')} = ${frac('P<sub>2</sub>', 'T<sub>2</sub>')}`, konst: 'V and n', what: 'pressure and temperature', rel: 'P is directly proportional to T (in kelvin): P ÷ T stays the same',
+    gay: { name: "Gay-Lussac Law", eq: `${frac('P<sub>1</sub>', 'T<sub>1</sub>')} = ${frac('P<sub>2</sub>', 'T<sub>2</sub>')}`, konst: 'V and n', what: 'pressure and temperature', rel: 'P is directly proportional to T (in kelvin): P ÷ T stays the same',
         kmt: 'In a rigid container, hotter particles hit the walls harder and more often, so the pressure rises. Cooler particles hit more gently and less often.' },
     comb: { name: 'Combined Gas Law', eq: `${frac('P<sub>1</sub>V<sub>1</sub>', 'T<sub>1</sub>')} = ${frac('P<sub>2</sub>V<sub>2</sub>', 'T<sub>2</sub>')}`, konst: 'n', what: 'pressure, volume and temperature', rel: 'P × V ÷ T stays the same; the grey curves are isotherms (lines of constant temperature)',
         kmt: 'Two things change at once here, and each one changes how often and how hard the particles hit the walls.' },
@@ -986,7 +1186,7 @@ function stateAt(pb, t) {
 const dispOf = (pb, t, base) => fromBase(t, base, pb.U[t]);            // a base value in the units this problem works in
 
 // ───────────────────────── App state ─────────────────────────
-const S = { stage: 1, reached: 1, law: null, mystery: false, explore: false, ex: null, sci: null, pb: null, raw: null, gasKey: null, t: 0, phase: 'idle', ran: false, speed: 1, lock: true, used: new Set(), peek: {}, done: new Set(), seen: new Set(), pool: '', showList: false, stageMove: 0 };
+const S = { stage: 1, reached: 1, law: null, mystery: false, explore: false, ex: null, sci: null, pb: null, raw: null, gasKey: null, t: 0, phase: 'idle', ran: false, speed: 1, lock: true, used: new Set(), peek: {}, done: new Set(), mastery: new Map(), seen: new Set(), pool: '', showList: false, stageMove: 0 };
 let Q = { hold: null }, lastRead = '';
 const SC = { correct: 0, first: 0, streak: 0, best: 0 };
 const STEP_T = { law: 'CHOOSE THE GAS LAW', id: 'IDENTIFY THE VARIABLES', pred: 'PREDICT THE CHANGE', conv: 'CONVERT UNITS', eq: 'REARRANGE THE EQUATION', calc: 'PERFORM THE CALCULATION', run: 'RUN THE SIMULATION' };
@@ -1016,13 +1216,17 @@ const GROUPS = [{ code: 'TWO STATES, ONE CHANGE', name: 'one quantity changes an
     { code: 'COMBINED AND IDEAL', name: 'several quantities at once', lv: ['comb', 'ideal'] },
     { code: 'MIXED REVIEW', name: 'you decide which law applies', lv: ['mystery'] }];
 const levScen = l => (l === 'mystery' ? SCEN.map((s, i) => i) : lawScen(l));
+const MASTER_N = 5;                  // a level is mastered after five problems solved without a worked solution (or all of them, if it has fewer)
 function chooserSync() {
     const grid = $('law-grid'), card = l => l === 'mystery'
-        ? `<button type="button" class="law-card myst" data-law="mystery"><span class="ln">❓ Mystery problem</span><span class="le"><span>Which gas law?</span></span><span class="lw">a problem from any of the six laws</span><span class="lp"></span></button>`
-        : `<button type="button" class="law-card" data-law="${l}"><span class="ln">${LAWS[l].name}</span><span class="le"><span>${LAWS[l].eq}</span></span><span class="lw">${LAWS[l].what}</span><span class="lp"></span></button>`;
+        ? `<button type="button" class="law-card myst" data-law="mystery"><span class="ln">❓ Mystery problem</span><span class="le"><span>Which gas law?</span></span><span class="lw">a problem from any of the six laws</span><span class="lp"></span><span class="mdots" role="img"></span></button>`
+        : `<button type="button" class="law-card" data-law="${l}"><span class="ln">${LAWS[l].name}</span><span class="le"><span>${LAWS[l].eq}</span></span><span class="lw">${LAWS[l].what}</span><span class="lp"></span><span class="mdots" role="img"></span></button>`;
     if (!grid.children.length) grid.innerHTML = GROUPS.map((g, gi) => `<div class="cluster c${gi}"><div class="cl-h"><b>${g.code}</b><span>${g.name}</span></div><div class="cl-cards">${g.lv.map(card).join('')}</div><div class="fold slot"><div class="fold-in"></div></div></div>`).join('');
     grid.querySelectorAll('.cluster').forEach((cl, gi) => cl.classList.toggle('on', GROUPS[gi].lv.includes(S.law)));
-    grid.querySelectorAll('.law-card').forEach(cd => { const l = cd.dataset.law, on = S.law === l, all = levScen(l); cd.classList.toggle('on', on); cd.setAttribute('aria-pressed', on); cd.querySelector('.lp').textContent = `${all.filter(i => S.done.has(i)).length} of ${all.length} completed`; });
+    grid.querySelectorAll('.law-card').forEach(cd => { const l = cd.dataset.law, on = S.law === l, all = levScen(l); cd.classList.toggle('on', on); cd.setAttribute('aria-pressed', on); const credits = all.map(i => S.mastery.get(i) || 0).filter(c => c > 0), tot = all.length, done = all.filter(i => S.done.has(i)).length, m = Math.round(100 * Math.min(1, credits.reduce((t, c) => t + c, 0) / Math.min(MASTER_N, tot)));
+        cd.querySelector('.lp').textContent = `${done} of ${tot} completed${m >= 100 ? ' · ✓ mastered' : ''}`; const md = cd.querySelector('.mdots'), need = Math.min(MASTER_N, tot), cr = credits.sort((a, b) => b - a).slice(0, need);
+        md.innerHTML = Array.from({ length: need }, (_, k) => `<i class="md${cr[k] >= 1 ? ' full' : cr[k] > 0 ? ' half' : ''}"></i>`).join(''); md.setAttribute('aria-label', `Mastery: ${cr.filter(c => c >= 1).length} of ${need} solved on your own` + (cr.some(c => c > 0 && c < 1) ? `, ${cr.filter(c => c > 0 && c < 1).length} more with a worked solution` : ''));
+        md.title = 'Mastery: a filled circle for each problem solved on your own, a half-filled circle when a worked solution was used. Fill every circle to master the level.'; });
 }
 function placeBlock(ci) {               // move the selected-problem block into the box of group ci (or close it when ci is -1)
     const grid = $('law-grid'), block = $('pk-sc'), slots = [...grid.querySelectorAll('.slot')], cur = block.parentElement.closest('.slot'), target = ci >= 0 ? slots[ci] : null;
@@ -1132,7 +1336,8 @@ function renderQA() {
         g.querySelector('.gs').innerHTML = done ? DONE_T[k]() : ''; g.querySelector('.mk').textContent = done ? '✓' : locked ? '🔒' : '';
         g.querySelector('.grp-pad').innerHTML = locked ? '' : CARD[k]();
     }
-    if (!cur && S.ran && S.sci !== null && !S.done.has(S.sci)) { S.done.add(S.sci); chooserSync(); }
+    if (!cur && S.ran && S.sci !== null) { const cr = steps().filter(k => GRADED.includes(k)).every(k => Q[k].st === 'correct') ? 1 : 0.5;          // mastery: 1 without a worked solution, ½ with one
+        if (!S.done.has(S.sci) || (S.mastery.get(S.sci) || 0) < cr) { S.done.add(S.sci); S.mastery.set(S.sci, Math.max(cr, S.mastery.get(S.sci) || 0)); chooserSync(); } }
     $('end-card').innerHTML = !cur && S.ran ? endCard() : '';
     updateUI(); applyGuide(true);
 }
@@ -2230,6 +2435,97 @@ function init() {
 }
 function openModal(id) { $(id).classList.add('open'); const b = $(id).querySelector('.modal-body'); if (b) b.scrollTop = 0; }
 init();
+
+// ───────────────────────── Light mode, as in the Lewis Dot Structure Builder ─────────────────────────
+// The page is drawn inverted in light mode; emoji are wrapped so they are inverted back and keep their own colors.
+const EMO_RE = /(\p{Emoji_Presentation}|\p{Extended_Pictographic}️)/u;
+function wrapEmoji(root) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => (EMO_RE.test(n.nodeValue) && n.parentElement && !n.parentElement.closest('.emo, script, style, select, option, textarea, svg') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+    const list = []; while (w.nextNode()) list.push(w.currentNode);
+    for (const t of list) {
+        const frag = document.createDocumentFragment();
+        for (const part of t.nodeValue.split(new RegExp(EMO_RE.source, 'gu'))) { if (!part) continue; if (EMO_RE.test(part)) { const s = document.createElement('span'); s.className = 'emo'; s.textContent = part; frag.appendChild(s); } else frag.appendChild(document.createTextNode(part)); }
+        t.replaceWith(frag);
+    }
+}
+let emoQueued = false;
+new MutationObserver(() => { if (emoQueued) return; emoQueued = true; requestAnimationFrame(() => { emoQueued = false; wrapEmoji(document.body); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+wrapEmoji(document.body);
+function setTheme(light) {
+    document.documentElement.classList.toggle('light', light);
+    const b = $('btn-theme'); b.innerHTML = light ? '<span class="emo">🌙</span> DARK MODE' : '<span class="emo">☀️</span> LIGHT MODE'; b.setAttribute('aria-pressed', light); b.title = light ? 'Switch to the dark color scheme' : 'Switch to the light color scheme';
+}
+// Light mode turns every color upside down in lightness, which makes bright oranges and yellows come out brown. Warm colors drawn on the
+// canvases and set in style attributes are swapped for ones that come out as a clear orange instead (the stylesheet has matching rules).
+const HR = [[-0.574, 1.43, 0.144], [0.426, 0.43, 0.144], [0.426, 1.43, -0.856]], warmCache = new Map();
+function paleSource(c) {                           // canvases: pale tinted colors (ice) keep their look instead of turning dark
+    const m = /^#([0-9a-f]{6})$/i.exec(typeof c === 'string' ? c.trim() : '') || /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/i.exec(typeof c === 'string' ? c.trim() : '');
+    if (!m) return warmSource(c);
+    const rgb = m.length === 2 ? [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16) / 255) : [m[1], m[2], m[3]].map(x => +x / 255), a = m.length === 2 ? null : m[4] ?? null;
+    const mx = Math.max(...rgb), mn = Math.min(...rgb), l = (mx + mn) / 2, s = mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1)), h = mx === mn ? 0 : mx === rgb[0] ? 60 * (((rgb[1] - rgb[2]) / (mx - mn) + 6) % 6) : mx === rgb[1] ? 60 * ((rgb[2] - rgb[0]) / (mx - mn) + 2) : 60 * ((rgb[0] - rgb[1]) / (mx - mn) + 4);
+    if (!(a !== null && +a < 1 && l >= 0.7 && s >= 0.3 && h >= 170 && h <= 230)) return warmSource(c);        // (only see-through tints, as the ice is drawn; solid pale text stays as it is)
+    const src = HR.map(row => Math.round(255 * Math.min(1, Math.max(0, 1 - (row[0] * rgb[0] + row[1] * rgb[1] + row[2] * rgb[2])))));
+    return a !== null ? `rgba(${src.join(',')},${a})` : `rgb(${src.join(',')})`;
+}
+function warmSource(c) {
+    if (typeof c !== 'string') return c;
+    let v = warmCache.get(c); if (v !== undefined) return v;
+    v = c; let rgb = null, a = null, m;
+    if ((m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c.trim()))) { let h = m[1]; if (h.length === 3) h = h.replace(/./g, x => x + x); rgb = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) / 255); }
+    else if ((m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/i.exec(c.trim()))) { rgb = [m[1], m[2], m[3]].map(x => +x / 255); a = m[4] ?? null; }
+    if (rgb) {
+        const mx = Math.max(...rgb), mn = Math.min(...rgb), l = (mx + mn) / 2, d = mx - mn, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+        let h = 0; if (d) h = mx === rgb[0] ? ((rgb[1] - rgb[2]) / d + 6) % 6 : mx === rgb[1] ? (rgb[2] - rgb[0]) / d + 2 : (rgb[0] - rgb[1]) / d + 4; h *= 60;
+        if (h >= 15 && h <= 65 && s >= 0.35 && l >= 0.4) {
+            const H2 = Math.min(Math.max(h, 20), 36), L2 = Math.min(Math.max(l, 0.45), 0.55), S2 = Math.max(s, 0.9), C = (1 - Math.abs(2 * L2 - 1)) * S2, X = C * (1 - Math.abs((H2 / 60) % 2 - 1)), m0 = L2 - C / 2;
+            const t = H2 < 60 ? [C, X, 0] : [X, C, 0], dsp = t.map(x => x + m0);
+            const src = HR.map(row => Math.round(255 * Math.min(1, Math.max(0, 1 - (row[0] * dsp[0] + row[1] * dsp[1] + row[2] * dsp[2])))));
+            v = a !== null ? `rgba(${src.join(',')},${a})` : `rgb(${src.join(',')})`;
+        }
+    }
+    warmCache.set(c, v); return v;
+}
+const isLight = () => document.documentElement.classList.contains('light');
+for (const P of ['fillStyle', 'strokeStyle', 'shadowColor']) {
+    const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, P);
+    Object.defineProperty(CanvasRenderingContext2D.prototype, P, { configurable: true, get() { return d.get.call(this); }, set(v) { d.set.call(this, isLight() ? paleSource(v) : v); } });
+}
+{ const ac = CanvasGradient.prototype.addColorStop; CanvasGradient.prototype.addColorStop = function (o, c) { return ac.call(this, o, isLight() ? paleSource(c) : c); }; }
+const WARM_PROPS = ['color', 'background', 'background-color', 'border-color', 'border-left-color', 'border-bottom-color', '--c'];
+function warmStyles(root) {                         // style attributes written by the scripts
+    const els = root.querySelectorAll ? [...(root.matches && root.matches('[style]') ? [root] : []), ...root.querySelectorAll('[style]')] : [];
+    for (const el of els) {
+        if (isLight()) {
+            if (el.dataset.dk !== undefined && el.getAttribute('style') === el.dataset.lt) continue;
+            const orig = el.getAttribute('style'); let changed = false;
+            for (const p of WARM_PROPS) { const v = el.style.getPropertyValue(p); if (!v) continue; const nv = v.replace(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|rgba?\([^)]*\)/gi, x => warmSource(x)); if (nv !== v) { el.style.setProperty(p, nv); changed = true; } }
+            if (changed) { el.dataset.dk = orig; el.dataset.lt = el.getAttribute('style'); }
+        } else if (el.dataset.dk !== undefined) { if (el.getAttribute('style') === el.dataset.lt) el.setAttribute('style', el.dataset.dk); delete el.dataset.dk; delete el.dataset.lt; }
+    }
+}
+new MutationObserver(ms => { if (!isLight()) return; for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) warmStyles(n); }).observe(document.body, { childList: true, subtree: true });
+{ const st = setTheme; setTheme = light => { st(light); warmStyles(document.body); window.dispatchEvent(new Event('resize')); if (typeof gDirty !== 'undefined') gDirty = true; }; }
+// In light mode the page is drawn through an inverting filter, which cannot show yellow. The yellow glow around the button to press next is
+// drawn on a layer outside the page instead, and kept lined up with the button.
+const glowBox = document.createElement('div'); glowBox.id = 'guide-glow'; glowBox.setAttribute('aria-hidden', 'true'); document.body.appendChild(glowBox);
+{ const st = document.createElement('style'); st.textContent = `#guide-glow .gg { position: fixed; pointer-events: none; z-index: 40; outline: 3px solid #fde047; outline-offset: 2px; animation: gg-pulse 1.4s ease-out infinite; }
+@keyframes gg-pulse { 0% { box-shadow: 0 0 12px 4px rgba(253,224,71,0.95), 0 0 0 0 rgba(253,224,71,0.8); } 70% { box-shadow: 0 0 26px 10px rgba(253,224,71,0.85), 0 0 0 18px rgba(253,224,71,0); } 100% { box-shadow: 0 0 12px 4px rgba(253,224,71,0.95), 0 0 0 0 rgba(253,224,71,0); } }
+@media (prefers-reduced-motion: reduce) { #guide-glow .gg { animation: none; box-shadow: 0 0 14px 4px rgba(253,224,71,0.85); } }`; document.head.appendChild(st); }
+const GLOW_SEL = '.chk.guide, #btn-cont1.guide, #btn-cont2.guide, .cont.guide, [data-act="next"].guide, #btn-play.guide, .run-btn.guide, #btn-check2.go';
+function glowFrame() {
+    const els = isLight() && !document.querySelector('.modal.open') ? [...document.querySelectorAll(GLOW_SEL)] : [];
+    while (glowBox.children.length < els.length) { const g = document.createElement('i'); g.className = 'gg'; glowBox.appendChild(g); }
+    [...glowBox.children].forEach((g, i) => {
+        const el = els[i]; let r = el && el.getBoundingClientRect(), vis = !!r && r.width > 0 && r.height > 0;
+        for (let p = el && el.parentElement; vis && p && p !== document.body; p = p.parentElement) { const ov = getComputedStyle(p).overflowY; if (ov === 'auto' || ov === 'scroll' || ov === 'hidden') { const b = p.getBoundingClientRect(); if (r.bottom < b.top + 4 || r.top > b.bottom - 4) vis = false; } }
+        if (!vis) { g.style.display = 'none'; return; }
+        Object.assign(g.style, { display: '', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: getComputedStyle(el).borderRadius });
+    });
+    requestAnimationFrame(glowFrame);
+}
+requestAnimationFrame(glowFrame);
+$('btn-theme').addEventListener('click', () => setTheme(!document.documentElement.classList.contains('light')));
+setTheme(false);                                    // the simulator always opens in dark mode; LIGHT MODE switches for this visit
 </script>
 </body>
 </html>

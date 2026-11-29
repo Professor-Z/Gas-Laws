@@ -371,7 +371,7 @@
     .law-card .le { font-size: 0.86rem; font-weight: 700; min-height: 2.1rem; display: flex; align-items: center; }
     .law-card .lw { font-size: 0.68rem; font-weight: 600; color: #cbd5e1; }
     .law-card .frac, .eq-opt .frac, #equation .frac { font-size: 0.86em; }
-    #sc-list { display: flex; flex-direction: column; gap: 0.3rem; }
+
     .sc-opt { display: flex; align-items: center; gap: 0.6rem; width: 100%; text-align: left; padding: 0.42rem 0.65rem; border-radius: 0.45rem; background: #1e293b; border: 1.5px solid #4b5563; color: #e5e7eb; font-size: 0.82rem; font-weight: 600; transition: border-color .15s, background-color .15s; }
     .sc-opt:hover { border-color: #93c5fd; }
     .sc-opt.on { border-color: #60a5fa; background: #1d4ed8; color: #fff; }
@@ -501,6 +501,42 @@
         #main { gap: 0; } #gutter { display: flex; flex: none; height: 26px; cursor: default; justify-content: flex-start; padding: 0 2px; } #gutter::before { display: none; }
         #col-left { position: static; writing-mode: horizontal-tb; transform: none; padding: 2px 9px; }
     }
+
+    /* level selection, as in the Lewis Dot Structure Builder */
+    #law-grid { display: flex; flex-direction: column; gap: 0.55rem; }
+    .cluster { display: flex; flex-direction: column; gap: 0.4rem; padding: 0.5rem 0.6rem 0.6rem; border-radius: 0.6rem; background: rgba(15,23,42,0.45); border: 1.5px solid rgba(255,255,255,0.14); }
+    .cl-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.5rem; padding: 0.3rem 0.55rem; border-radius: 0.4rem; }
+    .cl-h b { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; white-space: nowrap; } .cl-h span { font-size: 0.76rem; font-weight: 700; }
+    .cluster.c0 { border-color: #86efac; background: rgba(134,239,172,0.07); } .cluster.c0 .cl-h { background: #86efac; color: #052e16; }
+    .cluster.c1 { border-color: #fb923c; background: rgba(251,146,60,0.08); } .cluster.c1 .cl-h { background: #c2410c; color: #fff; }
+    .cluster.c2 { border-color: #a855f7; background: rgba(168,85,247,0.08); } .cluster.c2 .cl-h { background: #7e22ce; color: #fff; }
+    .cluster.on { box-shadow: 0 0 0 2px rgba(96,165,250,0.55); }
+    .cl-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.4rem; }
+    .law-card .lp { font-size: 0.66rem; font-weight: 700; color: #94a3b8; margin-top: 0.1rem; } .law-card.on .lp { color: #dbeafe; }
+    .fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.55s ease, opacity 0.45s ease; }
+    .fold.open { grid-template-rows: 1fr; opacity: 1; }
+    .fold > .fold-in { overflow: hidden; min-height: 0; padding: 0 12px; margin: 0 -12px; }
+    .fold.open > .fold-in { padding-bottom: 12px; margin-bottom: -12px; }
+    #list-fold.open > .fold-in { padding-top: 0.35rem; }
+    .cluster .slot > .fold-in { padding-left: 4px; padding-right: 4px; margin-left: -4px; margin-right: -4px; }
+    .cluster .slot { margin-top: -0.4rem; transition: grid-template-rows 0.55s ease, opacity 0.45s ease, margin 0.55s ease; }
+    .cluster .slot.open { margin: 0.15rem 0 0.2rem; }
+    .pk-block > label { color: #e5e7eb; }
+    #pk-sc .row { margin-top: 0.1rem; }
+    #sc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.3rem; }
+    .sc-opt { flex-direction: column; align-items: flex-start; gap: 0.05rem; padding: 0.38rem 0.6rem; }
+    .sc-opt .mf { font-size: 0.84rem; font-weight: 800; color: #fff; line-height: 1.25; }
+    .sc-opt .mn { font-size: 0.68rem; font-weight: 600; color: #a7f3d0; }
+    .sc-opt.done { border-color: #22c55e; background: rgba(21,128,61,0.38); box-shadow: inset 4px 0 0 #22c55e; }
+    .sc-opt.done:hover { border-color: #86efac; }
+    .sc-opt.done.on { background: #1d4ed8; border-color: #60a5fa; box-shadow: inset 4px 0 0 #22c55e; }
+    .sc-opt .dn { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; color: #86efac; }
+    .problem .pf { font-size: 1.02rem; font-weight: 800; color: #fff; }
+    .problem .dn-tag { color: #86efac; }
+    @keyframes soft-in { from { opacity: 0; } to { opacity: 1; } }
+    .chk.guide { background: #facc15; color: #1c1917; outline: 3px solid #fde047; outline-offset: 2px; animation: pulse-cont 1.3s ease-out infinite; }
+    .chk.guide:hover { background: #fde047 !important; }
+    @media (prefers-reduced-motion: reduce) { .fold, .cluster .slot { transition: none; } .chk.guide { animation: none; box-shadow: 0 0 14px 3px rgba(250,204,21,0.7); } }
 </style>
 </head>
 <body>
@@ -525,15 +561,21 @@
         <section class="sec open" id="sec1">
             <button class="sec-h" data-sec="1" type="button"><span class="num">1</span><span class="st-t">CHOOSE A PROBLEM</span><span class="sum" id="sum1"></span><span class="chev"></span></button>
             <div class="sec-body"><div class="sec-in"><div class="sec-pad">
-                <div class="pick" id="pk-law"><label><span class="lt">A.</span> GAS LAW</label>
+                <div class="pick" id="pk-law"><label>CHOOSE A GAS LAW</label>
                     <div id="law-grid" role="group" aria-label="Gas law"></div>
+                    <div class="mode-note" id="lv-note">Select a gas law and a problem is chosen for you. You can skip it, explore the law freely, or pick a specific problem from the full list.</div>
                 </div>
-                <div class="pick" id="pk-sc"><label><span class="lt">B.</span> SCENARIO</label>
-                    <div id="sc-list" role="group" aria-label="Scenario"></div>
-                    <div><button id="btn-rand-sc" class="cp-btn o-purple" title="Let the simulation pick a scenario for this gas law">🎲 SELECT A RANDOM SCENARIO</button></div>
+                <div id="pk-home" hidden>
+                <div class="pick pk-block" id="pk-sc"><label>SELECTED PROBLEM</label>
+                    <div id="drawn"></div>
+                    <div class="row">
+                        <button id="btn-cont1" class="cp-btn b-blue">CONTINUE →</button>
+                        <button id="btn-skip1" type="button" class="cp-btn b-gray" title="Put this problem back and draw a different one for the same gas law">↻ SKIP TO ANOTHER</button>
+                        <button id="btn-list" type="button" class="cp-btn o-purple" title="See every problem for this gas law and pick one yourself" aria-expanded="false"></button>
+                        <button id="btn-explore" type="button" class="cp-btn o-emerald" title="Change P, V, T, n and the gas yourself, with no questions"></button>
+                    </div>
+                    <div class="fold" id="list-fold"><div class="fold-in"><div id="sc-list" role="group" aria-label="Problem"></div></div></div>
                 </div>
-                <div class="row">
-                    <button id="btn-cont1" class="cp-btn b-blue">CONTINUE →</button>
                 </div>
             </div></div></div>
         </section>
@@ -617,7 +659,7 @@
         <div class="modal-body">
             <p>This simulator lets you <b>see</b> what a gas does when its pressure, volume, temperature or amount changes, and guides you through the <b>calculation</b> that predicts it. The yellow <b>NEXT STEP</b> bar and the glowing yellow outline always show what to do next.</p>
             <ol>
-                <li><b>Choose a problem.</b> Pick a gas law, then a scenario (or <b>🔬 Explore this law freely</b> to change the pressure, volume, temperature, amount and identity of the gas yourself, with no questions. In that mode you can also drag the piston, the gauge needle and the thermometer in the picture, and add or remove gas with the + and − buttons. The <b>SPEED DISTRIBUTION</b> toggle above the graph shows how fast the particles of the chosen gas move at the current temperature; pick a second gas there to compare the two curves, and press <b>ADD TO CONTAINER</b> to swap half of the spheres for the second gas so you can watch a light and a heavy gas side by side) (or press <b>SELECT A RANDOM SCENARIO</b>). Or pick <b>❓ Mystery problem</b>: you get a random scenario from any of the six laws, and your first step is to decide which gas law applies.</li>
+                <li><b>Choose a problem.</b> Select a gas law and a problem is chosen for you: press <b>CONTINUE</b> to read it, <b>SKIP TO ANOTHER</b> for a different one, or <b>SHOW ALL</b> to see every problem for that law and pick one yourself. Problems you have finished are marked ✓. Or press <b>🔬 EXPLORE THIS LAW FREELY</b> to change the pressure, volume, temperature, amount and identity of the gas yourself, with no questions. In that mode you can also drag the piston, the gauge needle and the thermometer in the picture, and add or remove gas with the + and − buttons. The <b>SPEED DISTRIBUTION</b> toggle above the graph shows how fast the particles of the chosen gas move at the current temperature; pick a second gas there to compare the two curves, and press <b>ADD TO CONTAINER</b> to swap half of the spheres for the second gas so you can watch a light and a heavy gas side by side). Or pick <b>❓ Mystery problem</b>: you get a random scenario from any of the six laws, and your first step is to decide which gas law applies.</li>
                 <li><b>Read the problem.</b> Use the sliders to change the numbers, or press <b>GENERATE RANDOM NUMBERS</b>. The gas sample on the right changes as you do.</li>
                 <li><b>Solve the problem</b> one step at a time: identify the variables, predict the change, convert units, rearrange the equation, and perform the calculation (3 significant figures). After each step, press the glowing <b>CONTINUE</b> button.</li>
                 <li><b>Run the simulation</b> with ▶ to watch the gas go from the initial state to the final state and check your answer on the gauges and the graph.</li>
@@ -944,7 +986,7 @@ function stateAt(pb, t) {
 const dispOf = (pb, t, base) => fromBase(t, base, pb.U[t]);            // a base value in the units this problem works in
 
 // ───────────────────────── App state ─────────────────────────
-const S = { stage: 1, reached: 1, law: null, mystery: false, explore: false, ex: null, sci: null, pb: null, raw: null, gasKey: null, t: 0, phase: 'idle', ran: false, speed: 1, lock: true, used: new Set(), peek: {} };
+const S = { stage: 1, reached: 1, law: null, mystery: false, explore: false, ex: null, sci: null, pb: null, raw: null, gasKey: null, t: 0, phase: 'idle', ran: false, speed: 1, lock: true, used: new Set(), peek: {}, done: new Set(), seen: new Set(), pool: '', showList: false, stageMove: 0 };
 let Q = { hold: null }, lastRead = '';
 const SC = { correct: 0, first: 0, streak: 0, best: 0 };
 const STEP_T = { law: 'CHOOSE THE GAS LAW', id: 'IDENTIFY THE VARIABLES', pred: 'PREDICT THE CHANGE', conv: 'CONVERT UNITS', eq: 'REARRANGE THE EQUATION', calc: 'PERFORM THE CALCULATION', run: 'RUN THE SIMULATION' };
@@ -959,7 +1001,7 @@ const resolved = k => !!Q[k] && Q[k].st !== 'open';
 const revealed = () => resolved('calc') || S.ran;
 const lawKnown = () => !S.mystery || resolved('law');
 const idDone = () => resolved('id') || S.ran;        // until then, nothing on screen labels a value as P₁, V₂ and so on
-const pickMystery = () => pick(SCEN.map((s, i) => i).filter(i => i !== S.sci));
+const pickMystery = () => drawScen('mystery');
 function curKey() { if (!S.pb) return null; if (Q.hold) return Q.hold; return steps().find(k => !resolved(k)) || null; }
 const lawScen = l => SCEN.map((s, i) => i).filter(i => SCEN[i].law === l);
 const FIND = { m: 'the mass', M: 'the molar mass', d: 'the density' };
@@ -969,13 +1011,67 @@ const varLabel = (p, k) => (p.ideal ? NAME[dispKey(p, k)] : `${k[1] === '1' ? 'i
 const givenH = (p, k) => `${f3(p.q[k].v)} ${p.q[k].u}`;
 
 // ───────────────────────── Section 1 and 2: choosing and reading the problem ─────────────────────────
+// The gas laws, grouped. The problem drawn for the student opens inside the box of its group, right under that group's cards. The boxes are built once and then only updated, so what opens can slide instead of being redrawn.
+const GROUPS = [{ code: 'TWO STATES, ONE CHANGE', name: 'one quantity changes and another responds', lv: ['boyle', 'charles', 'gay', 'avo'] },
+    { code: 'COMBINED AND IDEAL', name: 'several quantities at once', lv: ['comb', 'ideal'] },
+    { code: 'MIXED REVIEW', name: 'you decide which law applies', lv: ['mystery'] }];
+const levScen = l => (l === 'mystery' ? SCEN.map((s, i) => i) : lawScen(l));
+function chooserSync() {
+    const grid = $('law-grid'), card = l => l === 'mystery'
+        ? `<button type="button" class="law-card myst" data-law="mystery"><span class="ln">❓ Mystery problem</span><span class="le"><span>Which gas law?</span></span><span class="lw">a problem from any of the six laws</span><span class="lp"></span></button>`
+        : `<button type="button" class="law-card" data-law="${l}"><span class="ln">${LAWS[l].name}</span><span class="le"><span>${LAWS[l].eq}</span></span><span class="lw">${LAWS[l].what}</span><span class="lp"></span></button>`;
+    if (!grid.children.length) grid.innerHTML = GROUPS.map((g, gi) => `<div class="cluster c${gi}"><div class="cl-h"><b>${g.code}</b><span>${g.name}</span></div><div class="cl-cards">${g.lv.map(card).join('')}</div><div class="fold slot"><div class="fold-in"></div></div></div>`).join('');
+    grid.querySelectorAll('.cluster').forEach((cl, gi) => cl.classList.toggle('on', GROUPS[gi].lv.includes(S.law)));
+    grid.querySelectorAll('.law-card').forEach(cd => { const l = cd.dataset.law, on = S.law === l, all = levScen(l); cd.classList.toggle('on', on); cd.setAttribute('aria-pressed', on); cd.querySelector('.lp').textContent = `${all.filter(i => S.done.has(i)).length} of ${all.length} completed`; });
+}
+function placeBlock(ci) {               // move the selected-problem block into the box of group ci (or close it when ci is -1)
+    const grid = $('law-grid'), block = $('pk-sc'), slots = [...grid.querySelectorAll('.slot')], cur = block.parentElement.closest('.slot'), target = ci >= 0 ? slots[ci] : null;
+    const shut = sl => { sl.classList.remove('open'); sl.firstElementChild.inert = true; };
+    if (target && cur !== target) {
+        target.firstElementChild.replaceChildren(block);
+        if (cur) {                      // the old place keeps a lifeless copy while it slides shut
+            const ghost = block.cloneNode(true); ghost.removeAttribute('id'); ghost.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); ghost.querySelectorAll('.guide').forEach(e => e.classList.remove('guide'));
+            cur.firstElementChild.replaceChildren(ghost); shut(cur); setTimeout(() => { if (ghost.isConnected && !cur.classList.contains('open')) ghost.remove(); }, 900);
+        }
+        void target.offsetHeight;
+    }
+    if (target) { if (!target.classList.contains('open')) foldAt = performance.now(); target.classList.add('open'); target.firstElementChild.inert = false; }
+    else if (cur) shut(cur);
+}
+let foldAt = 0, shownKey = null;
+function setFold(id, open) { const f = $(id), was = f.classList.contains('open'); f.classList.toggle('open', open); f.firstElementChild.inert = !open; if (open && !was) foldAt = performance.now(); }
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const smoothTop = el => { if (REDUCED) el.scrollTop = 0; else el.scrollTo({ top: 0, behavior: 'smooth' }); };
 function renderChoose() {
-    $('law-grid').innerHTML = LAW_ORDER.map(l => `<button type="button" class="law-card${S.law === l ? ' on' : ''}" data-law="${l}" aria-pressed="${S.law === l}"><span class="ln">${LAWS[l].name}</span><span class="le"><span>${LAWS[l].eq}</span></span><span class="lw">${LAWS[l].what}</span></button>`).join('')
-        + `<button type="button" class="law-card myst${S.mystery ? ' on' : ''}" data-law="mystery" aria-pressed="${S.mystery}"><span class="ln">❓ Mystery problem</span><span class="le"><span>Which gas law?</span></span><span class="lw">a random scenario: you decide which equation to use</span></button>`;
-    $('btn-rand-sc').textContent = S.mystery ? '🎲 GENERATE ANOTHER MYSTERY SCENARIO' : '🎲 SELECT A RANDOM SCENARIO';
-    $('sc-list').innerHTML = S.mystery ? '<div class="sc-empty">A scenario has been chosen for you from all six gas laws. In the first step of solving it, you will decide which gas law applies.</div>' : S.law ? `<button type="button" class="sc-opt ex${S.explore ? ' on' : ''}" data-sc="explore" aria-pressed="${S.explore}"><span>🔬 Explore this law freely</span><span class="find">no questions</span></button>` + lawScen(S.law).map(i => `<button type="button" class="sc-opt${S.sci === i ? ' on' : ''}" data-sc="${i}" aria-pressed="${S.sci === i}"><span>${SCEN[i].name}</span><span class="find">find ${findH(SCEN[i])}</span></button>`).join('')
-        : '<div class="sc-empty">Select a gas law first.</div>';
-    $('btn-rand-sc').disabled = !S.law; $('btn-cont1').disabled = !S.pb;
+    chooserSync();
+    const l = S.law, has = !!l && (!!S.pb || S.explore);
+    $('lv-note').style.display = has ? 'none' : '';
+    placeBlock(has ? GROUPS.findIndex(g => g.lv.includes(l)) : -1);
+    setFold('list-fold', has && !S.mystery && S.showList);
+    if (has) {                          // (when nothing is selected the old contents stay while the box slides shut)
+        const key = S.explore ? 'ex:' + l : S.sci, fade = shownKey !== key ? ' fade' : '', dn = S.sci !== null && S.done.has(S.sci) ? ' · <span class="dn-tag">✓ YOU HAVE COMPLETED THIS ONE</span>' : '';
+        $('drawn').innerHTML = S.explore
+            ? `<div class="problem${fade}"><span class="plbl">${LAWS[l].name.toUpperCase()} · EXPLORING FREELY</span>No questions: change the pressure, volume, temperature, amount and identity of the gas yourself and watch what happens. Press CONTINUE to go back to the explorer, or SKIP TO ANOTHER for a problem to solve.</div>`
+            : S.mystery
+            ? `<div class="problem${fade}"><span class="plbl">MYSTERY PROBLEM${dn}</span>A problem from one of the six gas laws. In your first step you will decide which gas law applies.</div>`
+            : `<div class="problem${fade}"><span class="plbl">${LAWS[l].name.toUpperCase()}${dn}</span><span class="pf">${SCEN[S.sci].name}</span> You will find ${findH(SCEN[S.sci])}.</div>`;
+        shownKey = key;
+        if (!S.mystery) {
+            $('sc-list').innerHTML = lawScen(l).map(i => { const d = S.done.has(i), on = !S.explore && S.sci === i;
+                return `<button type="button" class="sc-opt${on ? ' on' : ''}${d ? ' done' : ''}" data-sc="${i}" aria-pressed="${on}"${d ? ' title="You have completed this problem"' : ''}><span class="mf">${SCEN[i].name}</span><span class="mn">find ${findH(SCEN[i])}</span>${d ? '<span class="dn">✓ COMPLETED</span>' : ''}</button>`; }).join('');
+            $('btn-list').innerHTML = S.showList ? '▴ HIDE THE LIST' : `☰ SHOW ALL ${lawScen(l).length} PROBLEMS`; $('btn-list').setAttribute('aria-expanded', !!S.showList);
+        }
+        $('btn-list').hidden = S.mystery; $('btn-explore').hidden = S.mystery || S.explore;
+        $('btn-explore').innerHTML = '🔬 EXPLORE THIS LAW FREELY';
+    } else shownKey = null;
+    $('btn-cont1').disabled = !has;
+}
+// Selecting a gas law draws a problem at random, with no repeats until every problem for that law has come up; unfinished problems come first.
+function drawScen(l) {
+    const pool = levScen(l); if (S.pool !== l) { S.pool = l; S.seen = new Set(); }
+    let left = pool.filter(i => !S.seen.has(i) && i !== S.sci);
+    if (!left.length) { S.seen = new Set(); left = pool.filter(i => i !== S.sci); }
+    const fresh = left.filter(i => !S.done.has(i)), i = pick(fresh.length ? fresh : left); S.seen.add(i); return i;
 }
 function renderProblem() {
     const p = S.pb; $('sec2').classList.toggle('ex', S.explore); $('app').classList.toggle('exploring', S.explore); $('sec2-title').textContent = S.explore ? 'EXPLORE THE GAS LAW' : 'READ THE PROBLEM';
@@ -997,7 +1093,8 @@ function setRaw(k, x) {                 // a slider or number box changed one of
     S.raw[k] = r3(clamp(x, lo, hi));
     S.pb = makeProblem(p.sc, S.raw, S.gasKey); problemChanged(true);
 }
-function setLaw(l) { if (S.law === l && l !== 'mystery' && !S.explore) return; S.explore = false; S.law = l; S.mystery = l === 'mystery'; S.sci = null; S.pb = null; S.raw = null; S.reached = 1; resetQ(); if (S.mystery) return setScenario(pickMystery()); renderAll(); }
+function setLaw(l) { if (S.law === l && S.pb && !S.explore) return; S.explore = false; S.law = l; S.mystery = l === 'mystery'; S.showList = false; S.stage = 1; S.reached = 1; setScenario(drawScen(l)); }
+function skipScen() { if (!S.law) return; S.explore = false; S.stage = 1; S.reached = 1; setScenario(drawScen(S.law)); }
 function setScenario(i, keepStage) {
     S.sci = i; if (!S.mystery) S.law = SCEN[i].law; S.pb = makeProblem(SCEN[i]); S.gasKey = S.pb.gasKey;
     S.raw = {}; for (const k of S.pb.order) if (adjustable(SCEN[i].vars[k])) S.raw[k] = S.pb.raw[k];
@@ -1013,11 +1110,11 @@ function problemChanged(sliding) {
 }
 function goStage(n) {
     if ((n > 1 && !S.pb) || (n === 3 && S.explore)) return;
-    S.stage = n; S.reached = Math.max(S.reached, n);
+    S.stage = n; S.reached = Math.max(S.reached, n); S.stageMove = n;
     renderAll();
     const sec = $('sec' + n); setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 250);
 }
-function startOver() { S.stage = 1; S.reached = 1; S.law = null; S.mystery = false; S.explore = false; S.sci = null; S.pb = null; S.raw = null; S.t = 0; S.phase = 'idle'; S.ran = false; resetQ(); $('questions').innerHTML = ''; $('end-card').innerHTML = ''; renderAmounts(); renderAll(); $('lscroll').scrollTop = 0; }
+function startOver() { S.stage = 1; S.reached = 1; S.law = null; S.mystery = false; S.explore = false; S.sci = null; S.pb = null; S.raw = null; S.t = 0; S.phase = 'idle'; S.ran = false; S.pool = ''; S.seen = new Set(); S.showList = false; resetQ(); $('questions').innerHTML = ''; $('end-card').innerHTML = ''; renderAmounts(); renderAll(); smoothTop($('lscroll')); }
 
 // ───────────────────────── Section 3: the steps ─────────────────────────
 function buildGroups() {
@@ -1035,13 +1132,14 @@ function renderQA() {
         g.querySelector('.gs').innerHTML = done ? DONE_T[k]() : ''; g.querySelector('.mk').textContent = done ? '✓' : locked ? '🔒' : '';
         g.querySelector('.grp-pad').innerHTML = locked ? '' : CARD[k]();
     }
+    if (!cur && S.ran && S.sci !== null && !S.done.has(S.sci)) { S.done.add(S.sci); chooserSync(); }
     $('end-card').innerHTML = !cur && S.ran ? endCard() : '';
     updateUI(); applyGuide(true);
 }
 const cardCls = q => (q.st === 'correct' ? 'right' : q.st === 'revealed' ? 'shown' : q.fb && q.fb.c === 'warn' ? 'warn' : '');
 const head = h => `<div class="q-title"><span>${h}</span></div>`;
 const fbHTML = q => (q.fb ? `<div class="fb ${q.fb.c} fade">${q.fb.h}</div>` : '');
-const checkBtn = (act, note) => `<div class="q-in"><button class="cp-btn b-blue" data-act="${act}">CHECK</button>${note ? `<span class="sf">${note}</span>` : ''}</div>`;
+const checkBtn = (act, note) => `<div class="q-in"><button class="cp-btn b-blue chk" data-act="${act}">CHECK</button>${note ? `<span class="sf">${note}</span>` : ''}</div>`;
 const mark = ok => (ok === true ? '<span class="ok">✓</span>' : ok === false ? '<span class="no">✗</span>' : '');
 function varsBox(p, converted, withEq) {          // the givens, repeated so nobody has to scroll back
     const item = k => `<span>${symH(converted ? k : dispKey(p, k))} = <b>${converted ? numS(p, k) + ' ' + unitS(p, k) : givenH(p, k)}</b></span>`;
@@ -1070,7 +1168,7 @@ function lawCard() {
     return `<div class="q-card ${cardCls(q)}" data-step="law">${head('<b>Choose the gas law.</b> Read the problem and decide which quantities change and which stay the same. Which gas law fits this problem?')}
         <div class="problem"><span class="plbl">PROBLEM</span>${p.text}</div>
         <div class="q-opts eqs">${LAW_ORDER.map(l => `<button class="opt eq-opt law-opt ${q.sel === l ? 'sel' : ''} ${dis && p.lawKey === l ? 'ans' : ''}" data-act="law-opt" data-v="${l}" ${dis ? 'disabled' : ''}><span class="lo-n">${LAWS[l].name}</span><span>${LAWS[l].eq}</span></button>`).join('')}</div>
-        ${dis ? '' : `<div class="q-in"><button class="cp-btn b-blue" data-act="law-check" ${q.sel === null ? 'disabled' : ''}>CHECK</button></div>`}${fbHTML(q)}${helpHTML('law')}</div>`;
+        ${dis ? '' : `<div class="q-in"><button class="cp-btn b-blue chk" data-act="law-check" ${q.sel === null ? 'disabled' : ''}>CHECK</button></div>`}${fbHTML(q)}${helpHTML('law')}</div>`;
 }
 function checkLaw() {
     const p = S.pb, q = Q.law; if (q.st !== 'open' || q.sel === null) return; q.tries++;
@@ -1130,7 +1228,7 @@ function predCard() {
     const O = [['up', `Larger than ${symH(pa)}`], ['down', `Smaller than ${symH(pa)}`], ['same', `The same as ${symH(pa)}`], ['cant', 'It depends: the changes push in opposite directions, so I need to calculate']];
     return `<div class="q-card ${cardCls(q)}" data-step="pred">${head(`<b>Predict before you calculate.</b> Will ${symH(p.unk)} be larger or smaller than ${symH(pa)} (${givenH(p, pa)})? A prediction gives you a way to check your answer.`)}${varsBox(p)}
         <div class="q-opts col">${O.map(([v, t]) => `<button class="opt ${q.sel === v ? 'sel' : ''} ${dis && I.ans === v ? 'ans' : ''}" data-act="pred-opt" data-v="${v}" ${dis ? 'disabled' : ''}>${t}</button>`).join('')}</div>
-        ${dis ? '' : `<div class="q-in"><button class="cp-btn b-blue" data-act="pred-check" ${q.sel === null ? 'disabled' : ''}>CHECK</button></div>`}${fbHTML(q)}${helpHTML('pred')}</div>`;
+        ${dis ? '' : `<div class="q-in"><button class="cp-btn b-blue chk" data-act="pred-check" ${q.sel === null ? 'disabled' : ''}>CHECK</button></div>`}${fbHTML(q)}${helpHTML('pred')}</div>`;
 }
 function checkPred() {
     const p = S.pb, q = Q.pred, I = predInfo(p); if (q.st !== 'open' || q.sel === null) return; q.tries++;
@@ -1191,7 +1289,7 @@ function eqCard() {
     const extra = p.ideal && p.unk === 'm' ? ' The problem asks for a mass, so first find the moles, n, and then convert moles to grams.' : p.ideal && p.unk === 'M' ? ' Molar mass is grams per mole, so first find the moles, n, of gas in the flask.' : '';
     return `<div class="q-card ${cardCls(q)}" data-step="eq">${head(`<b>Rearrange the equation.</b> ${p.law.name}: <span class="eqbig">${baseEq(p)}</span>.${extra} Which equation correctly solves for ${symH(p.form.lhs)}?`)}
         <div class="q-opts eqs">${O.map((o, i) => `<button class="opt eq-opt ${q.sel === i ? 'sel' : ''} ${dis && o.why === 'ok' ? 'ans' : ''}" data-act="eq-opt" data-v="${i}" ${dis ? 'disabled' : ''}><span>${formH(o)}</span></button>`).join('')}</div>
-        ${dis ? '' : `<div class="q-in"><button class="cp-btn b-blue" data-act="eq-check" ${q.sel === null ? 'disabled' : ''}>CHECK</button></div>`}${fbHTML(q)}${helpHTML('eq')}</div>`;
+        ${dis ? '' : `<div class="q-in"><button class="cp-btn b-blue chk" data-act="eq-check" ${q.sel === null ? 'disabled' : ''}>CHECK</button></div>`}${fbHTML(q)}${helpHTML('eq')}</div>`;
 }
 function checkEq() {
     const p = S.pb, q = Q.eq; if (q.st !== 'open' || q.sel === null) return; q.tries++;
@@ -1273,7 +1371,7 @@ function endCard() {
         if (p.unk === 'd') body += '<div>The picture shows a 1.00 L sample: its mass in grams is the density in g/L.</div>';
     }
     return `<div class="end enter"><div><b>✔ Problem complete.</b> ${answerH(p)}</div>${body}
-        <div class="row"><button class="cp-btn b-blue" id="btn-new" data-act="new-nums">🎲 NEW NUMBERS (same scenario)</button><button class="cp-btn o-purple" data-act="new-sc">${S.mystery ? '🎲 ANOTHER MYSTERY PROBLEM' : `ANOTHER ${p.law.name.toUpperCase()} SCENARIO`}</button><button class="cp-btn b-gray" data-act="choose">CHOOSE A DIFFERENT PROBLEM</button></div></div>`;
+        <div class="row"><button class="cp-btn b-blue" id="btn-new" data-act="new-sc">${S.mystery ? 'NEXT MYSTERY PROBLEM →' : 'NEXT PROBLEM →'}</button><button class="cp-btn o-purple" data-act="new-nums">🎲 SAME PROBLEM, NEW NUMBERS</button><button class="cp-btn b-gray" data-act="choose">CHOOSE ANOTHER GAS LAW</button></div></div>`;
 }
 
 const CARD = { law: lawCard, id: idCard, pred: predCard, conv: convCard, eq: eqCard, calc: calcCard, run: runCard };
@@ -1350,13 +1448,16 @@ function renderScore() { $('score').innerHTML = `<span>✓ <b>${SC.correct}</b> 
 
 // ───────────────────────── "Next step" guide: one prompt glows at a time ─────────────────────────
 const EXPLORE = [['btn-st1', 'Compare: jump back to the initial state…'], ['btn-st2', '…and then to the final state.']];
+function readyToCheck(k) {            // every answer box of the step is filled in, so CHECK is the next thing to press
+    const cd = document.querySelector(`#questions [data-step="${k}"]`), b = cd && cd.querySelector('.chk'); if (!b || b.disabled) return false;
+    return [...cd.querySelectorAll('select, input.num-in')].filter(x => !x.disabled).every(x => x.value.trim() !== '');
+}
 function stepLabel(k) { return `3.${String.fromCharCode(65 + steps().indexOf(k))}.`; }
 function nextStep() {
-    if (S.explore) return S.stage === 1 ? { sel: '#btn-cont1', text: 'Press CONTINUE to go back to the explorer, or choose a problem to solve.' } : { sel: null, text: '<b>Explore.</b> Move a slider or type a value, and watch how the other properties respond.' };
+    if (S.explore) return S.stage === 1 ? { sel: '#btn-cont1', text: '<b>1.</b> Press CONTINUE to go back to the explorer, or SKIP TO ANOTHER for a problem to solve.' } : { sel: null, text: '<b>Explore.</b> Move a slider or type a value, and watch how the other properties respond.' };
     if (S.stage === 1) {
-        if (!S.law) return { sel: '#pk-law', text: '<b>1.A.</b> Select a gas law.' };
-        if (S.sci === null) return { sel: '#pk-sc', text: '<b>1.B.</b> Select a scenario, or press SELECT A RANDOM SCENARIO.' };
-        return { sel: '#btn-cont1', text: S.mystery ? 'A mystery problem is ready. Press CONTINUE to read it.' : 'Your problem is chosen. Press CONTINUE to read it.' };
+        if (!S.law || !S.pb) return { sel: '#pk-law', text: '<b>1.</b> Select a gas law. A problem is chosen for you.' };
+        return { sel: '#btn-cont1', text: S.mystery ? '<b>1.</b> A mystery problem has been chosen. Press CONTINUE to read it, or SKIP TO ANOTHER for a different one.' : '<b>1.</b> A problem has been chosen. Press CONTINUE to read it, or SKIP TO ANOTHER for a different one.' };
     }
     if (S.stage === 2) return { sel: '#btn-cont2', text: '<b>2.</b> Read the problem. Change the numbers with the sliders if you like, then press CONTINUE.' };
     if (S.phase === 'running') return { sel: null, text: 'Watch the particles, the gauges and the graph as the gas changes.' };
@@ -1365,18 +1466,43 @@ function nextStep() {
     if (k === 'run') return { sel: '#btn-play, #questions [data-act="play"]', text: `<b>${stepLabel('run')}</b> Run the simulation ▶ to check your answer. (Click here or press ▶.)`, play: true };
     if (k) {
         if (Q.hold === k) return { sel: '#questions [data-act="next"]', text: Q[k].st === 'revealed' ? 'Study the worked solution, then press CONTINUE.' : '✓ Correct. Press CONTINUE to go on to the next step.' };
+        if (readyToCheck(k)) return { sel: `#questions [data-step="${k}"] .chk`, text: `<b>${stepLabel(k)}</b> Press CHECK to see whether your answer is right.` };
         return { sel: `#questions [data-step="${k}"]`, text: `<b>${stepLabel(k)}</b> ${STEP_T[k][0] + STEP_T[k].slice(1).toLowerCase()}.` };
     }
     if (!S.pb.ideal) for (const [id, text] of EXPLORE) if (!S.used.has(id)) return { sel: '#' + id, text };
-    return { sel: '#btn-new', text: 'Problem complete. Try new numbers or another scenario.' };
+    return { sel: '#btn-new', text: 'Problem complete. Press NEXT PROBLEM, or try this one again with new numbers.' };
 }
-let lastGuide = '';
+let lastGuide = '', scrollJob = 0;
+// Scroll slowly until `el` sits just above the bottom edge of the view (the steps panel, or the whole page on a narrow screen).
+function slowReveal(el, delay) {
+    const job = ++scrollJob, DUR = 1700, M = 24;
+    setTimeout(() => {
+        if (job !== scrollJob || !el.isConnected) return;
+        const ls = $('lscroll'), inPanel = ls.contains(el) && ls.scrollHeight > ls.clientHeight + 2 && getComputedStyle(ls).overflowY !== 'visible', sc = inPanel ? ls : (document.scrollingElement || document.documentElement);
+        const target = () => { const r = el.getBoundingClientRect(), vb = inPanel ? ls.getBoundingClientRect().bottom : window.innerHeight, vt = inPanel ? ls.getBoundingClientRect().top : 0;
+            return r.bottom > vb - M ? sc.scrollTop + r.bottom - (vb - M) : r.top < vt + M ? sc.scrollTop - (vt + M - r.top) : null; };
+        const first = target(); if (first === null) return;
+        if (REDUCED) { sc.scrollTop = first; return; }
+        const start = sc.scrollTop, t0 = performance.now();
+        const step = now => {
+            if (job !== scrollJob || !el.isConnected) return;
+            const t = clamp((now - t0) / DUR, 0, 1), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, w = target();
+            if (w !== null) sc.scrollTop = start + (w - start) * e; else if (t > 0.5) return;
+            if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    }, delay);
+}
 function applyGuide(scroll) {
     document.querySelectorAll('.guide').forEach(e => e.classList.remove('guide'));
     const g = nextStep(); $('next-text').innerHTML = g.text; $('next-bar').classList.toggle('playable', !!g.play);
     const els = g.sel ? [...document.querySelectorAll(g.sel)] : []; els.forEach(e => e.classList.add('guide'));
-    const key = g.sel + '|' + g.text;
-    if (scroll && key !== lastGuide && els.length && S.stage === 3) { const t = els[els.length - 1]; setTimeout(() => { if (t.isConnected && $('lscroll').contains(t)) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 420); }
+    const key = g.sel + '|' + g.text, moved = S.stageMove; S.stageMove = 0;
+    if (scroll && key !== lastGuide && els.length) {
+        const t = els[els.length - 1], isCont = /btn-cont1|btn-cont2|act="next"/.test(g.sel);
+        if (isCont) { if (moved !== 1) slowReveal(t, moved ? 900 : performance.now() - foldAt < 200 ? 650 : 150); }      // CONTINUE is glowing: bring it gently into view
+        else if (S.stage === 3) setTimeout(() => { if (t.isConnected && $('lscroll').contains(t)) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 420);
+    }
     lastGuide = key;
 }
 
@@ -1401,7 +1527,11 @@ function renderHead() {
     if (dist) $('g-title').textContent = 'DISTRIBUTION OF PARTICLE SPEEDS'; else if (p && known) { const [xt, yt] = gspec(p); $('g-title').textContent = `${NAME[yt]} vs. ${NAME[xt]}`.toUpperCase(); } else $('g-title').textContent = 'GRAPH';
     $('app').classList.toggle('dist', dist); if (S.explore) distSync();
 }
-function renderAll() { gDirty = true; renderChoose(); renderProblem(); if (S.explore) renderExplore(); renderHead(); renderQA(); if (!S.pb) { updateUI(); applyGuide(); } renderScore(); }
+function renderAll() {
+    gDirty = true;
+    for (let n = 1; n <= 3; n++) { const sec = $('sec' + n); if (sec) sec.classList.toggle('open', S.stage === n); }
+    renderChoose(); renderProblem(); if (S.explore) renderExplore(); renderHead(); renderQA(); if (!S.pb) { updateUI(); applyGuide(true); } renderScore();
+}
 function canPlay() { return !!S.pb && !S.explore && (!S.lock || (S.stage === 3 && (curKey() === 'run' || S.ran))); }
 function updateUI() {
     for (const n of [1, 2, 3]) { const s = $('sec' + n); s.classList.toggle('open', S.stage === n); s.classList.toggle('lockd', n > S.reached || (n > 1 && !S.pb)); if (n === 3) s.style.display = S.explore ? 'none' : ''; s.querySelector('.chev').textContent = S.stage === n ? '' : n > S.reached || (n > 1 && !S.pb) ? '🔒' : n < S.stage ? 'change' : 'open'; }
@@ -2007,9 +2137,13 @@ function frame(now) {
 
 // ───────────────────────── Wiring ─────────────────────────
 function init() {
-    $('law-grid').addEventListener('click', e => { const b = e.target.closest('[data-law]'); if (b) { $('questions').innerHTML = ''; $('amounts').innerHTML = ''; setLaw(b.dataset.law); } });
-    $('sc-list').addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (!b) return; if (b.dataset.sc === 'explore') startExplore(S.law); else { S.explore = false; setScenario(+b.dataset.sc); } });
-    $('btn-rand-sc').addEventListener('click', () => { if (!S.law) return; S.explore = false; setScenario(S.mystery ? pickMystery() : pick(lawScen(S.law).filter(i => i !== S.sci))); });
+    $('law-grid').addEventListener('click', e => {
+        const b = e.target.closest('[data-law]'); if (b) { const l = b.dataset.law; if (S.law !== l || S.explore || !S.pb) { $('questions').innerHTML = ''; $('amounts').innerHTML = ''; } setLaw(l); return; }
+        const sc = e.target.closest('[data-sc]'); if (sc) { S.explore = false; S.stage = 1; S.reached = 1; setScenario(+sc.dataset.sc); }
+    });
+    $('btn-skip1').addEventListener('click', skipScen);
+    $('btn-list').addEventListener('click', () => { S.showList = !S.showList; renderChoose(); if (S.showList) slowReveal($('btn-list'), 600); });
+    $('btn-explore').addEventListener('click', () => { if (S.law && !S.mystery) { S.showList = false; startExplore(S.law); } });
     $('btn-cont1').addEventListener('click', () => goStage(2));
     $('btn-cont2').addEventListener('click', () => goStage(3));
     $('btn-rand-amt').addEventListener('click', randomNumbers);
@@ -2020,8 +2154,8 @@ function init() {
     $('next-bar').addEventListener('click', () => { const g = nextStep(); if (g.play) return play(); const t = g.sel && document.querySelector(g.sel); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 
     const qs = $('lscroll');
-    qs.addEventListener('input', e => { const el = e.target; if (el.dataset.in) Q[el.dataset.in].vals[+el.dataset.i] = el.value; });
-    qs.addEventListener('change', e => { const el = e.target; if (el.dataset.id) Q.id.sel[el.dataset.id] = el.value; });
+    qs.addEventListener('input', e => { const el = e.target; if (el.dataset.in) { Q[el.dataset.in].vals[+el.dataset.i] = el.value; applyGuide(false); } });
+    qs.addEventListener('change', e => { const el = e.target; if (el.dataset.id) { Q.id.sel[el.dataset.id] = el.value; applyGuide(false); } });
     qs.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.in) { e.preventDefault(); e.target.dataset.in === 'conv' ? checkConv() : checkCalc(); } });
     qs.addEventListener('click', e => {
         const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; const act = b.dataset.act, k = b.dataset.k;
@@ -2042,7 +2176,7 @@ function init() {
         else if (act === 'peek') { if (resolved(k) && Q.hold !== k && k !== curKey()) { S.peek[k] = !S.peek[k]; renderQA(); } }
         else if (act === 'play') play();
         else if (act === 'new-nums') { randomNumbers(); goStage(3); }
-        else if (act === 'new-sc') { setScenario(S.mystery ? pickMystery() : pick(lawScen(S.law).filter(i => i !== S.sci)), true); goStage(3); }
+        else if (act === 'new-sc') { setScenario(drawScen(S.law), true); goStage(2); }
         else if (act === 'choose') goStage(1);
     });
     $('score').addEventListener('click', e => { if (e.target.id === 'sc-reset') { SC.correct = SC.first = SC.streak = SC.best = 0; renderScore(); } });
